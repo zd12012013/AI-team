@@ -2,6 +2,7 @@
 Сила Ампера дана в условиях: F = B·I·l·sin α (g = 10 Н/кг)."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p8-magnet"
 G = 10
@@ -34,7 +35,7 @@ def tasks():
         D("Электр қозғалтқышы 220 В желіден 2 кВт қуат тұтынады, ПӘК-і 80%. Ток күшін (А) және қозғалтқыштың механикалық қуатын (кВт) тап. Екі санды «;» арқылы енгіз.",
           ["I = P / U.", "P_мех = η · P."],
           f"I = 2000 / 220 ≈ {n(P / U, 2)} А.\nP_мех = 0,8 · 2 = {n(eta * P / 1000, 1)} кВт."),
-        answer=[P / U, eta * P / 1000], check=True, rng=[(9, 9.2), (1.6, 1.6)], d=2))
+        answer=[P / U, eta * P / 1000], check=close((P / U) * U * eta, eta * P) and close(P - eta * P, 400), rng=[(9, 9.2), (1.6, 1.6)], d=2))
 
     # 3.3 Двигатель лифта
     m, h, t, eta, U = 500, 20, 25, 0.8, 380

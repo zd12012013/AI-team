@@ -1,6 +1,7 @@
 """Физика 7: «Инерция. Сила. Сложение сил» — уровни 3–4."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p7-force"
 
@@ -151,5 +152,5 @@ def tasks():
            "Қабырға сақинаға екінші оқушы сияқты әсер етеді."],
           "1-жағдай: ілгекке 40 Н, сақинаға қарсы жаққа 40 Н әсер етеді; серіппе 40 Н күшпен созылған → 40 Н (80 емес).\n"
           "2-жағдай: қабырға сақинаны 25 Н күшпен ұстайды → 25 Н."),
-        answer=[40, 25], check=True, rng=[(40, 40), (25, 25)], d=0))
+        answer=[40, 25], check=close(spring_reading(-40, 40), 40, 1e-4) and close(spring_reading(0, 25, ring_fixed=True), 25, 1e-4), rng=[(40, 40), (25, 25)], d=0))
     return out

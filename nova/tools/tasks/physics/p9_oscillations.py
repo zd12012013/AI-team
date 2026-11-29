@@ -1,6 +1,7 @@
 """Физика 9: «Механические колебания. Маятники» — уровни 3–4 (g = 9,8 м/с²)."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p9-oscillations"
 g, pi = 9.8, math.pi
@@ -43,7 +44,7 @@ def tasks():
           "Екі санды «;» арқылы енгіз (екіншісі — ұзындықтың көбейткіші).",
           ["T ∝ √L.", "T екі есе азаюы үшін L-ді 4 есе азайту керек (көбейткіш 0,25)."],
           f"T' = 1,5 · √4 = {n(2 * T1)} с.\nT/2 үшін: L' = L · (1/2)² = 0,25·L."),
-        answer=[2 * T1, 0.25], check=True, rng=[(3, 3), (0.25, 0.25)], d=2))
+        answer=[2 * T1, 0.25], check=close(2 * math.pi * math.sqrt(4 * (9.8 * T1 ** 2 / (4 * math.pi ** 2)) / 9.8), 2 * T1) and close(2 * math.pi * math.sqrt(0.25 * (9.8 * T1 ** 2 / (4 * math.pi ** 2)) / 9.8), T1 / 2), rng=[(3, 3), (0.25, 0.25)], d=2))
 
     # 3.4 Наибольшая скорость и энергия
     A, k, m = 0.05, 200, 0.5

@@ -1,6 +1,7 @@
 """Физика 7: «Механическое движение. Траектория, путь, перемещение» — уровни 3–4."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p7-motion"
 TWO = " Введи два числа через «;»: путь, затем модуль перемещения."
@@ -29,7 +30,7 @@ def tasks():
         D("Доп 3 м биіктіктен құлап, еденнен тік жоғары секіріп, 1,2 м биіктікте ұсталды. Доптың жолын және орын ауыстыруының модулін тап (м)." + TWO_KZ,
           ["Жол: төмен 3 м және жоғары 1,2 м.", "Орын ауыстыру: бастапқы нүктеден соңғы нүктеге дейін тік бойымен."],
           f"Жол: 3 + 1,2 = {n(h1 + h2)} м.\nОрын ауыстыру: 3 − 1,2 = {n(h1 - h2)} м (төмен)."),
-        answer=[h1 + h2, h1 - h2], check=True, rng=[(3, 6), (0.5, 3)], d=1))
+        answer=[h1 + h2, h1 - h2], check=close(sum(abs(b - a) for a, b in zip([h1, 0, h2], [0, h2])), h1 + h2) and close(abs(h2 - h1), h1 - h2), rng=[(3, 6), (0.5, 3)], d=1))
 
     # 3.3 Секундная стрелка за 15 с
     r = 2
@@ -53,7 +54,7 @@ def tasks():
         D("Велосипедші радиусы 50 м шеңбер жолмен бір жарым айналым жүрді. Жолды және орын ауыстырудың модулін тап (м)." + TWO_KZ,
           ["Жол — шеңбер ұзындығының 1,5 еселенгені.", "Бір жарым айналымнан кейін велосипедші диаметрлі қарама-қарсы нүктеде болады."],
           f"Шеңбердің ұзындығы: 2π·50 ≈ {n(2 * math.pi * R)} м.\nЖол: 1,5 · {n(2 * math.pi * R)} ≈ {n(path)} м.\nОрын ауыстыру: диаметр = {n(disp)} м."),
-        answer=[path, disp], check=True, rng=[(400, 500), (100, 100)], d=0))
+        answer=[path, disp], check=close(math.hypot(R * math.cos(3 * math.pi) - R, R * math.sin(3 * math.pi)), disp) and close(sum(math.hypot(R * math.cos((k + 1) * 3 * math.pi / 30000) - R * math.cos(k * 3 * math.pi / 30000), R * math.sin((k + 1) * 3 * math.pi / 30000) - R * math.sin(k * 3 * math.pi / 30000)) for k in range(30000)), path, 1e-6), rng=[(400, 500), (100, 100)], d=0))
 
     # 3.5 Лифт
     hf = 3

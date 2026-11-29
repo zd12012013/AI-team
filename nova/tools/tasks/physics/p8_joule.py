@@ -1,5 +1,7 @@
 """Физика 8: «Работа и мощность электрического тока. Закон Джоуля–Ленца» — уровни 3–4."""
+import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p8-joule"
 CW = 4200
@@ -31,7 +33,7 @@ def tasks():
           "Екі санды «;» арқылы енгіз.",
           ["W = P·t кВт·сағ-пен.", "Құны = W · тариф."],
           f"W = 1,5 · 6 · 30 = {n(E)} кВт·сағ.\nҚұны: {n(E)} · 25 = {n(E * price)} тг."),
-        answer=[E, E * price], check=True, rng=[(270, 270), (6750, 6750)], d=0))
+        answer=[E, E * price], check=close(P * 1000 * h * 3600 * days / 3.6e6, E), rng=[(270, 270), (6750, 6750)], d=0))
 
     # 3.3 Сопротивления ламп
     U = 220

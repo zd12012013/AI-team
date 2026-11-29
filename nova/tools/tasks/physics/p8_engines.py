@@ -1,6 +1,8 @@
 """Физика 8: «Тепловые двигатели. КПД теплового двигателя» — уровни 3–4.
 Идеальный КПД: η = (T₁ − T₂) / T₁ (температуры в кельвинах)."""
+import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p8-engines"
 
@@ -16,7 +18,7 @@ def tasks():
         D("Жылу қозғалтқышы бір циклде қыздырғыштан 200 кДж алып, суытқышқа 140 кДж береді. Бір циклдегі жұмысты (кДж) және ПӘК-ті (%) тап. Екі санды «;» арқылы енгіз.",
           ["A = Q₁ − Q₂.", "η = A / Q₁."],
           f"A = 200 − 140 = {n(Q1 - Q2)} кДж.\nη = {n(Q1 - Q2)} / 200 = {n((Q1 - Q2) / Q1 * 100)} %."),
-        answer=[Q1 - Q2, (Q1 - Q2) / Q1 * 100], check=True, rng=[(60, 60), (30, 30)], d=0))
+        answer=[Q1 - Q2, (Q1 - Q2) / Q1 * 100], check=close(Q2 / Q1, 1 - (Q1 - Q2) / Q1) and close(Q2 + (Q1 - Q2), Q1), rng=[(60, 60), (30, 30)], d=0))
 
     # 3.2 Идеальный КПД и доля реального
     T1, T2, real = 800, 300, 0.25
