@@ -889,8 +889,22 @@ async function renderQuiz(view, sid, grade, tid, level) {
 const SEEN = "__solution_seen__";            // решение открыто до ответа — задача не засчитывается
 const normAns = s => String(s ?? "").trim().toLowerCase().replace(/[−–]/g, "-").replace(/,/g, ".").replace(/\s+/g, "");
 const isInput = q => q.answer !== undefined;
+/** Числа из ответа: «350; 400», «2,4 г/см³», «8.5». Несколько чисел — через «;» (или пробел). */
+function parseNums(s, single = false) {
+  let t = String(s ?? "").replace(/[−–]/g, "-");
+  if (single) t = t.replace(/(\d)\s+(?=\d{3}\b)/g, "$1");     // одно число: «1 200» → «1200»
+  const parts = t.includes(";") ? t.split(";") : t.trim().split(/\s+(?=-?\d)/);
+  return parts.map(p => (p.match(/-?\d+(?:[.,]\d+)?(?:e-?\d+)?/i) || [])[0]).filter(Boolean).map(x => parseFloat(x.replace(",", ".")));
+}
+/** Числовая задача (поле tol): каждое число в пределах ±tol (доля, 0.02 = 2%). */
+function numRight(q, ans) {
+  const want = parseNums(q.answer, true), got = parseNums(ans, want.length === 1);
+  return want.length > 0 && got.length === want.length &&
+    want.every((w, i) => Math.abs(got[i] - w) <= q.tol * Math.abs(w) + 1e-9);
+}
 function isRight(q, ans) {
   if (ans === null || ans === undefined || ans === SEEN) return false;
+  if (isInput(q) && q.tol !== undefined) return numRight(q, ans);
   if (isInput(q)) return [q.answer, ...(q.accept || [])].some(x => normAns(x) === normAns(ans));
   return ans === q.a;
 }
