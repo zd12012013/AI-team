@@ -25,7 +25,18 @@
            "be"
           ],
           "a": 0,
-          "e": "С I — am."
+          "e": "С I — am.",
+          "kz": {
+           "q": "I ___ a student.",
+           "o": [
+            "am",
+            "is",
+            "are",
+            "be"
+           ],
+           "e": "I-мен — am."
+          },
+          "kz_check": true
          },
          {
           "q": "She ___ my sister.",
@@ -36,7 +47,18 @@
            "be"
           ],
           "a": 0,
-          "e": "С she — is."
+          "e": "С she — is.",
+          "kz": {
+           "q": "She ___ my sister.",
+           "o": [
+            "is",
+            "am",
+            "are",
+            "be"
+           ],
+           "e": "she-мен — is."
+          },
+          "kz_check": true
          },
          {
           "q": "They ___ at school.",
@@ -47,7 +69,18 @@
            "be"
           ],
           "a": 0,
-          "e": "С they — are."
+          "e": "С they — are.",
+          "kz": {
+           "q": "They ___ at school.",
+           "o": [
+            "are",
+            "is",
+            "am",
+            "be"
+           ],
+           "e": "they-мен — are."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -60,7 +93,18 @@
            "Do"
           ],
           "a": 0,
-          "e": "Вопрос с to be: глагол перед подлежащим."
+          "e": "Вопрос с to be: глагол перед подлежащим.",
+          "kz": {
+           "q": "___ you from Kazakhstan?",
+           "o": [
+            "Are",
+            "Is",
+            "Am",
+            "Do"
+           ],
+           "e": "to be бар сұрақ: етістік бастауыштың алдында."
+          },
+          "kz_check": true
          },
          {
           "q": "He ___ got a new bike.",
@@ -71,7 +115,18 @@
            "does"
           ],
           "a": 0,
-          "e": "He/she/it — has got."
+          "e": "He/she/it — has got.",
+          "kz": {
+           "q": "He ___ got a new bike.",
+           "o": [
+            "has",
+            "have",
+            "is",
+            "does"
+           ],
+           "e": "He/she/it — has got."
+          },
+          "kz_check": true
          },
          {
           "q": "We ___ not tired.",
@@ -82,7 +137,18 @@
            "do"
           ],
           "a": 0,
-          "e": "Отрицание: are not (aren't)."
+          "e": "Отрицание: are not (aren't).",
+          "kz": {
+           "q": "We ___ not tired.",
+           "o": [
+            "are",
+            "is",
+            "am",
+            "do"
+           ],
+           "e": "Болымсыз: are not (aren't)."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -95,7 +161,18 @@
            "are"
           ],
           "a": 0,
-          "e": "Parents = they → have got."
+          "e": "Parents = they → have got.",
+          "kz": {
+           "q": "My parents ___ got a big car.",
+           "o": [
+            "have",
+            "has",
+            "is",
+            "are"
+           ],
+           "e": "Parents = they → have got."
+          },
+          "kz_check": true
          },
          {
           "q": "___ your brother got a phone?",
@@ -106,7 +183,18 @@
            "Does"
           ],
           "a": 0,
-          "e": "Вопрос: Has + подлежащее + got."
+          "e": "Вопрос: Has + подлежащее + got.",
+          "kz": {
+           "q": "___ your brother got a phone?",
+           "o": [
+            "Has",
+            "Have",
+            "Is",
+            "Does"
+           ],
+           "e": "Сұрақ: Has + бастауыш + got."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите правильное отрицание: «Это не мой рюкзак».",
@@ -117,7 +205,18 @@
            "It not is my backpack."
           ],
           "a": 0,
-          "e": "It is not → It isn't."
+          "e": "It is not → It isn't.",
+          "kz": {
+           "q": "Дұрыс болымсызды таңдаңыз: «Бұл менің рюкзагым емес».",
+           "o": [
+            "It isn't my backpack.",
+            "It aren't my backpack.",
+            "It don't my backpack.",
+            "It not is my backpack."
+           ],
+           "e": "It is not → It isn't."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -131,7 +230,17 @@
           "e": "Правило близости: глагол согласуется с ближайшим подлежащим — parents → are.",
           "source": "style",
           "check": true,
-          "answer": "are"
+          "answer": "are",
+          "kz": {
+           "q": "Бір сөз жазыңыз: «Neither my brother nor my parents ___ at home now.»",
+           "hints": [
+            "neither … nor болғанда етістік ең жақын бастауышпен қиысады.",
+            "Ең жақыны — parents."
+           ],
+           "solution": "Жақындық ережесі: етістік ең жақын бастауышпен қиысады — parents → are.",
+           "e": "Жақындық ережесі: етістік ең жақын бастауышпен қиысады — parents → are.."
+          },
+          "kz_check": true
          },
          {
           "q": "Впишите одно слово: «The police ___ looking for the thief.»",
@@ -143,7 +252,17 @@
           "e": "Police всегда употребляется с глаголом во множественном числе: The police are…",
           "source": "style",
           "check": true,
-          "answer": "are"
+          "answer": "are",
+          "kz": {
+           "q": "Бір сөз жазыңыз: «The police ___ looking for the thief.»",
+           "hints": [
+            "Police — жинақтау зат есімі.",
+            "Ағылшын тілінде police әрқашан көпше түрде."
+           ],
+           "solution": "Police әрқашан көпше түрдегі етістікпен қолданылады: The police are…",
+           "e": "Police әрқашан көпше түрдегі етістікпен қолданылады: The police are…."
+          },
+          "kz_check": true
          },
          {
           "q": "Какое предложение верно?",
@@ -161,10 +280,32 @@
            "Physics am my favourite subject.",
            "Physics be my favourite subject."
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қай сөйлем дұрыс?",
+           "o": [
+            "Physics is my favourite subject.",
+            "Physics are my favourite subject.",
+            "Physics am my favourite subject.",
+            "Physics be my favourite subject."
+           ],
+           "hints": [
+            "-ics-пен аяқталатын ғылым атаулары.",
+            "Mathematics, physics, economics — жекеше."
+           ],
+           "solution": "-ics-пен аяқталатын ғылым атаулары — жекеше: Physics is…",
+           "e": "-ics-пен аяқталатын ғылым атаулары — жекеше: Physics is…."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "to be етістігі және have got",
+        "explain": "to be (болу) етістігінің осы шақта үш түрі бар: I am, he/she/it is, we/you/they are. Сұрақта ол бастауыштың алдына қойылады (Are you a student?), болымсызда — not-пен (She isn't at home). Have got «бар болу, иелену» дегенді білдіреді: I/you/we/they have got, he/she/it has got.",
+        "formula": "I am · he/she/it is · we/you/they are;  I have got · she has got"
+       },
+       "kz_check": true
       },
       {
        "id": "e5-present-simple",
@@ -183,7 +324,18 @@
            "is go"
           ],
           "a": 0,
-          "e": "He/she/it + -es."
+          "e": "He/she/it + -es.",
+          "kz": {
+           "q": "She ___ to school every day.",
+           "o": [
+            "goes",
+            "go",
+            "going",
+            "is go"
+           ],
+           "e": "He/she/it + -es."
+          },
+          "kz_check": true
          },
          {
           "q": "I ___ football on Sundays.",
@@ -194,7 +346,18 @@
            "am play"
           ],
           "a": 0,
-          "e": "С I — без окончания."
+          "e": "С I — без окончания.",
+          "kz": {
+           "q": "I ___ football on Sundays.",
+           "o": [
+            "play",
+            "plays",
+            "playing",
+            "am play"
+           ],
+           "e": "I-мен — жалғаусыз."
+          },
+          "kz_check": true
          },
          {
           "q": "___ you like ice cream?",
@@ -205,7 +368,18 @@
            "Is"
           ],
           "a": 0,
-          "e": "Вопрос с you — do."
+          "e": "Вопрос с you — do.",
+          "kz": {
+           "q": "___ you like ice cream?",
+           "o": [
+            "Do",
+            "Does",
+            "Are",
+            "Is"
+           ],
+           "e": "you бар сұрақ — do."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -218,7 +392,18 @@
            "not"
           ],
           "a": 0,
-          "e": "He → doesn't."
+          "e": "He → doesn't.",
+          "kz": {
+           "q": "My brother ___ like fish.",
+           "o": [
+            "doesn't",
+            "don't",
+            "isn't",
+            "not"
+           ],
+           "e": "He → doesn't."
+          },
+          "kz_check": true
          },
          {
           "q": "___ your mother work in a hospital?",
@@ -229,7 +414,18 @@
            "Are"
           ],
           "a": 0,
-          "e": "Mother = she → does."
+          "e": "Mother = she → does.",
+          "kz": {
+           "q": "___ your mother work in a hospital?",
+           "o": [
+            "Does",
+            "Do",
+            "Is",
+            "Are"
+           ],
+           "e": "Mother = she → does."
+          },
+          "kz_check": true
          },
          {
           "q": "He ___ TV in the evening.",
@@ -240,7 +436,18 @@
            "watching"
           ],
           "a": 0,
-          "e": "После -ch добавляется -es."
+          "e": "После -ch добавляется -es.",
+          "kz": {
+           "q": "He ___ TV in the evening.",
+           "o": [
+            "watches",
+            "watchs",
+            "watch",
+            "watching"
+           ],
+           "e": "-ch-тен кейін -es қосылады."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -253,7 +460,18 @@
            "boiling"
           ],
           "a": 0,
-          "e": "Факт — Present Simple."
+          "e": "Факт — Present Simple.",
+          "kz": {
+           "q": "Water ___ at 100 degrees.",
+           "o": [
+            "boils",
+            "boil",
+            "is boil",
+            "boiling"
+           ],
+           "e": "Факт — Present Simple."
+          },
+          "kz_check": true
          },
          {
           "q": "The bus ___ at 7:30 every morning.",
@@ -264,7 +482,18 @@
            "left"
           ],
           "a": 0,
-          "e": "Расписание."
+          "e": "Расписание.",
+          "kz": {
+           "q": "The bus ___ at 7:30 every morning.",
+           "o": [
+            "leaves",
+            "leave",
+            "is leave",
+            "left"
+           ],
+           "e": "Кесте."
+          },
+          "kz_check": true
          },
          {
           "q": "She ___ (study) English and maths.",
@@ -275,7 +504,18 @@
            "studyes"
           ],
           "a": 0,
-          "e": "Согласная + y → -ies."
+          "e": "Согласная + y → -ies.",
+          "kz": {
+           "q": "She ___ (study) English and maths.",
+           "o": [
+            "studies",
+            "studys",
+            "study",
+            "studyes"
+           ],
+           "e": "Дауыссыз + y → -ies."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -289,7 +529,17 @@
           "e": "fly → flies.",
           "source": "style",
           "check": true,
-          "answer": "flies"
+          "answer": "flies",
+          "kz": {
+           "q": "Етістіктің дұрыс түрін жазыңыз: «My grandmother ___ (fly) to Astana twice a year.»",
+           "hints": [
+            "He/she/it — -s жалғауы.",
+            "Дауыссыз + y → -ies."
+           ],
+           "solution": "fly → flies.",
+           "e": "fly → flies.."
+          },
+          "kz_check": true
          },
          {
           "q": "Найдите ошибку: «She don't like coffee, but she drinks tea every morning.»",
@@ -307,7 +557,23 @@
            "every → each",
            "ошибки нет"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қатені табыңыз: «She don't like coffee, but she drinks tea every morning.»",
+           "o": [
+            "don't → doesn't",
+            "drinks → drink",
+            "every → each",
+            "қате жоқ"
+           ],
+           "hints": [
+            "Бастауыш she.",
+            "he/she/it үшін көмекші етістік."
+           ],
+           "solution": "she-мен — doesn't: She doesn't like coffee.",
+           "e": "she-мен — doesn't: She doesn't like coffee.."
+          },
+          "kz_check": true
          },
          {
           "q": "Впишите одно слово: «Water ___ (boil) at 100 °C at sea level.»",
@@ -319,10 +585,26 @@
           "e": "Water boils at 100 °C.",
           "source": "style",
           "check": true,
-          "answer": "boils"
+          "answer": "boils",
+          "kz": {
+           "q": "Бір сөз жазыңыз: «Water ___ (boil) at 100 °C at sea level.»",
+           "hints": [
+            "Жалпыға белгілі факт — Present Simple.",
+            "Water — it."
+           ],
+           "solution": "Water boils at 100 °C.",
+           "e": "Water boils at 100 °C.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Present Simple",
+        "explain": "Present Simple әдеттерді, фактілерді және кестелерді сипаттайды: I go to school every day. he/she/it-пен етістікке -s/-es қосылады (she plays, he watches). Сұрақтар мен болымсыздар do/does көмегімен құрылады: Do you like music? She doesn't eat meat. Белгілері: every day, usually, often, sometimes, never.",
+        "formula": "I/you/we/they play · he/she/it plays;  Do you…? Does she…? · don't / doesn't"
+       },
+       "kz_check": true
       },
       {
        "id": "e5-nouns",
@@ -340,7 +622,18 @@
            "bookies"
           ],
           "a": 0,
-          "e": "Обычное окончание -s."
+          "e": "Обычное окончание -s.",
+          "kz": {
+           "q": "book сөзінің көпше түрі?",
+           "o": [
+            "books",
+            "bookes",
+            "book",
+            "bookies"
+           ],
+           "e": "Кәдімгі -s жалғауы."
+          },
+          "kz_check": true
          },
          {
           "q": "I have ___ apple.",
@@ -351,7 +644,18 @@
            "—"
           ],
           "a": 0,
-          "e": "Перед гласным звуком — an."
+          "e": "Перед гласным звуком — an.",
+          "kz": {
+           "q": "I have ___ apple.",
+           "o": [
+            "an",
+            "a",
+            "the",
+            "—"
+           ],
+           "e": "Дауысты дыбыстың алдында — an."
+          },
+          "kz_check": true
          },
          {
           "q": "Множественное число от child?",
@@ -362,7 +666,18 @@
            "child"
           ],
           "a": 0,
-          "e": "Исключение."
+          "e": "Исключение.",
+          "kz": {
+           "q": "child сөзінің көпше түрі?",
+           "o": [
+            "children",
+            "childs",
+            "childes",
+            "child"
+           ],
+           "e": "Ерекшелік."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -375,7 +690,18 @@
            "box"
           ],
           "a": 0,
-          "e": "После -x — -es."
+          "e": "После -x — -es.",
+          "kz": {
+           "q": "box сөзінің көпше түрі?",
+           "o": [
+            "boxes",
+            "boxs",
+            "boxies",
+            "box"
+           ],
+           "e": "-x-тен кейін — -es."
+          },
+          "kz_check": true
          },
          {
           "q": "Множественное число от city?",
@@ -386,7 +712,18 @@
            "city"
           ],
           "a": 0,
-          "e": "Согласная + y → -ies."
+          "e": "Согласная + y → -ies.",
+          "kz": {
+           "q": "city сөзінің көпше түрі?",
+           "o": [
+            "cities",
+            "citys",
+            "cityes",
+            "city"
+           ],
+           "e": "Дауыссыз + y → -ies."
+          },
+          "kz_check": true
          },
          {
           "q": "___ sun is very hot today.",
@@ -397,7 +734,18 @@
            "—"
           ],
           "a": 0,
-          "e": "Солнце — единственное, известное."
+          "e": "Солнце — единственное, известное.",
+          "kz": {
+           "q": "___ sun is very hot today.",
+           "o": [
+            "The",
+            "A",
+            "An",
+            "—"
+           ],
+           "e": "Күн — жалғыз, белгілі."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -410,7 +758,18 @@
            "mouse"
           ],
           "a": 0,
-          "e": "Исключение."
+          "e": "Исключение.",
+          "kz": {
+           "q": "mouse сөзінің көпше түрі?",
+           "o": [
+            "mice",
+            "mouses",
+            "mices",
+            "mouse"
+           ],
+           "e": "Ерекшелік."
+          },
+          "kz_check": true
          },
          {
           "q": "She is ___ honest girl.",
@@ -421,7 +780,18 @@
            "—"
           ],
           "a": 0,
-          "e": "h не читается — звук гласный."
+          "e": "h не читается — звук гласный.",
+          "kz": {
+           "q": "She is ___ honest girl.",
+           "o": [
+            "an",
+            "a",
+            "the",
+            "—"
+           ],
+           "e": "h оқылмайды — дыбыс дауысты."
+          },
+          "kz_check": true
          },
          {
           "q": "He wants to be ___ engineer.",
@@ -432,7 +802,18 @@
            "—"
           ],
           "a": 0,
-          "e": "Профессия, гласный звук."
+          "e": "Профессия, гласный звук.",
+          "kz": {
+           "q": "He wants to be ___ engineer.",
+           "o": [
+            "an",
+            "a",
+            "the",
+            "—"
+           ],
+           "e": "Мамандық, дауысты дыбыс."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -446,7 +827,17 @@
           "e": "phenomenon → phenomena.",
           "source": "style",
           "check": true,
-          "answer": "phenomena"
+          "answer": "phenomena",
+          "kz": {
+           "q": "«phenomenon» сөзінің көпше түрін жазыңыз.",
+           "hints": [
+            "Грек тілінен шыққан сөз.",
+            "criterion → criteria сияқты."
+           ],
+           "solution": "phenomenon → phenomena.",
+           "e": "phenomenon → phenomena.."
+          },
+          "kz_check": true
          },
          {
           "q": "Напишите множественное число слова «passer-by».",
@@ -458,7 +849,17 @@
           "e": "passers-by.",
           "source": "style",
           "check": true,
-          "answer": "passers-by"
+          "answer": "passers-by",
+          "kz": {
+           "q": "«passer-by» сөзінің көпше түрін жазыңыз.",
+           "hints": [
+            "Құрама сөздерде -s басты сөзге жалғанады.",
+            "mother-in-law → mothers-in-law сияқты."
+           ],
+           "solution": "passers-by.",
+           "e": "passers-by.."
+          },
+          "kz_check": true
          },
          {
           "q": "В каком ряду все существительные неисчисляемые?",
@@ -476,10 +877,31 @@
            "apple, money, rice",
            "luggage, suitcase, bag"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қай қатарда барлық зат есімдер саналмайды?",
+           "o": [
+            "advice, information, furniture",
+            "advice, chair, news",
+            "apple, money, rice",
+            "luggage, suitcase, bag"
+           ],
+           "hints": [
+            "«an advice» деп айтуға болмайды.",
+            "Furniture — жалпы жиһаз."
+           ],
+           "solution": "advice, information, furniture — саналмайды (a piece of advice).",
+           "e": "advice, information, furniture — саналмайды (a piece of advice).."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Зат есімдердің көпше түрі. a/an/the артикльдері",
+        "explain": "Көпше түр әдетте -s арқылы жасалады (books), -s, -x, -ch, -sh-тен кейін — -es арқылы (boxes), дауыссыз + y → -ies (cities). Ерекшеліктер бар: man → men, child → children, tooth → teeth, mouse → mice. a/an артиклі — «бір, қандай да бір» (a cat, an apple — дауысты дыбыстың алдында), the — «нақты, белгілі»."
+       },
+       "kz_check": true
       },
       {
        "id": "e5-prepositions",
@@ -497,7 +919,18 @@
            "under"
           ],
           "a": 0,
-          "e": "Внутри — in."
+          "e": "Внутри — in.",
+          "kz": {
+           "q": "The cat is ___ the box (ішінде).",
+           "o": [
+            "in",
+            "on",
+            "at",
+            "under"
+           ],
+           "e": "Ішінде — in."
+          },
+          "kz_check": true
          },
          {
           "q": "I get up ___ 7 o'clock.",
@@ -508,7 +941,18 @@
            "to"
           ],
           "a": 0,
-          "e": "Точное время — at."
+          "e": "Точное время — at.",
+          "kz": {
+           "q": "I get up ___ 7 o'clock.",
+           "o": [
+            "at",
+            "on",
+            "in",
+            "to"
+           ],
+           "e": "Нақты уақыт — at."
+          },
+          "kz_check": true
          },
          {
           "q": "My birthday is ___ May.",
@@ -519,7 +963,18 @@
            "to"
           ],
           "a": 0,
-          "e": "Месяц — in."
+          "e": "Месяц — in.",
+          "kz": {
+           "q": "My birthday is ___ May.",
+           "o": [
+            "in",
+            "on",
+            "at",
+            "to"
+           ],
+           "e": "Ай — in."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -532,7 +987,18 @@
            "to"
           ],
           "a": 0,
-          "e": "День недели — on."
+          "e": "День недели — on.",
+          "kz": {
+           "q": "We have English ___ Monday.",
+           "o": [
+            "on",
+            "in",
+            "at",
+            "to"
+           ],
+           "e": "Апта күні — on."
+          },
+          "kz_check": true
          },
          {
           "q": "The ball is ___ the table (под столом).",
@@ -543,7 +1009,18 @@
            "at"
           ],
           "a": 0,
-          "e": "Под — under."
+          "e": "Под — under.",
+          "kz": {
+           "q": "The ball is ___ the table (үстелдің астында).",
+           "o": [
+            "under",
+            "on",
+            "in",
+            "at"
+           ],
+           "e": "Астында — under."
+          },
+          "kz_check": true
          },
          {
           "q": "I do homework ___ the evening.",
@@ -554,7 +1031,18 @@
            "to"
           ],
           "a": 0,
-          "e": "Часть дня — in the evening."
+          "e": "Часть дня — in the evening.",
+          "kz": {
+           "q": "I do homework ___ the evening.",
+           "o": [
+            "in",
+            "on",
+            "at",
+            "to"
+           ],
+           "e": "Тәулік бөлігі — in the evening."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -567,7 +1055,18 @@
            "behind of"
           ],
           "a": 0,
-          "e": "Между двумя — between."
+          "e": "Между двумя — between.",
+          "kz": {
+           "q": "The bank is ___ the café and the shop.",
+           "o": [
+            "between",
+            "among",
+            "next",
+            "behind of"
+           ],
+           "e": "Екеуінің арасында — between."
+          },
+          "kz_check": true
          },
          {
           "q": "I was born ___ 2012.",
@@ -578,7 +1077,18 @@
            "to"
           ],
           "a": 0,
-          "e": "Год — in."
+          "e": "Год — in.",
+          "kz": {
+           "q": "I was born ___ 2012.",
+           "o": [
+            "in",
+            "on",
+            "at",
+            "to"
+           ],
+           "e": "Жыл — in."
+          },
+          "kz_check": true
          },
          {
           "q": "We don't go to school ___ the weekend (брит.).",
@@ -589,7 +1099,18 @@
            "to"
           ],
           "a": 0,
-          "e": "Британский вариант — at the weekend (амер. on the weekend)."
+          "e": "Британский вариант — at the weekend (амер. on the weekend).",
+          "kz": {
+           "q": "We don't go to school ___ the weekend (брит.).",
+           "o": [
+            "at",
+            "in",
+            "on",
+            "to"
+           ],
+           "e": "Британдық нұсқа — at the weekend (амер. on the weekend)."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -609,7 +1130,23 @@
            "at",
            "by"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Предлогты таңдаңыз: «I'll see you ___ Monday morning.»",
+           "o": [
+            "on",
+            "in",
+            "at",
+            "by"
+           ],
+           "hints": [
+            "in the morning, бірақ…",
+            "Апта күні болса — on."
+           ],
+           "solution": "on Monday morning — апта күні in the morning-ді «басып озады».",
+           "e": "on Monday morning — апта күні in the morning-ді «басып озады».."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите предлог: «She is good ___ maths and interested ___ chemistry.»",
@@ -627,7 +1164,23 @@
            "on / about",
            "at / on"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Предлогты таңдаңыз: «She is good ___ maths and interested ___ chemistry.»",
+           "o": [
+            "at / in",
+            "in / at",
+            "on / about",
+            "at / on"
+           ],
+           "hints": [
+            "Тұрақты тіркестер.",
+            "good at, interested in."
+           ],
+           "solution": "good at, interested in.",
+           "e": "good at, interested in.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите вариант: «We arrived ___ Almaty ___ 7 o'clock ___ the evening.»",
@@ -645,10 +1198,31 @@
            "at / on / at",
            "in / in / on"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Нұсқаны таңдаңыз: «We arrived ___ Almaty ___ 7 o'clock ___ the evening.»",
+           "o": [
+            "in / at / in",
+            "to / at / in",
+            "at / on / at",
+            "in / in / on"
+           ],
+           "hints": [
+            "arrive in (қала), arrive at (ғимарат).",
+            "at 7 o'clock, in the evening."
+           ],
+           "solution": "arrive in Almaty at 7 o'clock in the evening.",
+           "e": "arrive in Almaty at 7 o'clock in the evening.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Орын және уақыт септеуліктері (предлогтары)",
+        "explain": "Орын предлогтары: in (ішінде), on (үстінде), under (астында), next to (жанында), between (арасында), behind (артында), in front of (алдында). Уақыт предлогтары: at (at 5 o'clock, at night), on (апта күндері мен күндер: on Monday, on 5 May), in (айлар, жылдар, тәулік бөліктері: in July, in 2025, in the morning)."
+       },
+       "kz_check": true
       },
       {
        "id": "e5-vocab",
@@ -666,7 +1240,18 @@
            "sister"
           ],
           "a": 0,
-          "e": "Grand- + mother."
+          "e": "Grand- + mother.",
+          "kz": {
+           "q": "Ағылшынша «әже» қалай болады?",
+           "o": [
+            "grandmother",
+            "grandfather",
+            "aunt",
+            "sister"
+           ],
+           "e": "Grand- + mother."
+          },
+          "kz_check": true
          },
          {
           "q": "Как по-английски «расписание уроков»?",
@@ -677,7 +1262,18 @@
            "classroom"
           ],
           "a": 0,
-          "e": "Timetable."
+          "e": "Timetable.",
+          "kz": {
+           "q": "Ағылшынша «сабақ кестесі» қалай болады?",
+           "o": [
+            "timetable",
+            "homework",
+            "pencil case",
+            "classroom"
+           ],
+           "e": "Timetable."
+          },
+          "kz_check": true
          },
          {
           "q": "«Вставать» по-английски?",
@@ -688,7 +1284,18 @@
            "sit down"
           ],
           "a": 0,
-          "e": "Phrasal verb."
+          "e": "Phrasal verb.",
+          "kz": {
+           "q": "Ағылшынша «тұру (ұйқыдан)»?",
+           "o": [
+            "get up",
+            "go to bed",
+            "have lunch",
+            "sit down"
+           ],
+           "e": "Phrasal verb."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -701,7 +1308,18 @@
            "brother"
           ],
           "a": 0,
-          "e": "Двоюродный брат/сестра — cousin."
+          "e": "Двоюродный брат/сестра — cousin.",
+          "kz": {
+           "q": "The son of your aunt is your ___.",
+           "o": [
+            "cousin",
+            "nephew",
+            "uncle",
+            "brother"
+           ],
+           "e": "Немере аға/әпке — cousin."
+          },
+          "kz_check": true
          },
          {
           "q": "It's half past seven = ?",
@@ -712,7 +1330,18 @@
            "8:30"
           ],
           "a": 0,
-          "e": "Half past — половина после."
+          "e": "Half past — половина после.",
+          "kz": {
+           "q": "It's half past seven = ?",
+           "o": [
+            "7:30",
+            "6:30",
+            "7:15",
+            "8:30"
+           ],
+           "e": "Half past — сағаттан кейінгі жарты."
+          },
+          "kz_check": true
          },
          {
           "q": "Antonym of «early»?",
@@ -723,7 +1352,18 @@
            "slow"
           ],
           "a": 0,
-          "e": "Рано — поздно."
+          "e": "Рано — поздно.",
+          "kz": {
+           "q": "Antonym of «early»?",
+           "o": [
+            "late",
+            "soon",
+            "fast",
+            "slow"
+           ],
+           "e": "Ерте — кеш."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -736,7 +1376,18 @@
            "8:15"
           ],
           "a": 0,
-          "e": "Без четверти девять."
+          "e": "Без четверти девять.",
+          "kz": {
+           "q": "It's quarter to nine = ?",
+           "o": [
+            "8:45",
+            "9:15",
+            "9:45",
+            "8:15"
+           ],
+           "e": "Тоғызға он бес минут қалды."
+          },
+          "kz_check": true
          },
          {
           "q": "Which word is NOT a school subject?",
@@ -747,7 +1398,18 @@
            "biology"
           ],
           "a": 0,
-          "e": "Breakfast — завтрак."
+          "e": "Breakfast — завтрак.",
+          "kz": {
+           "q": "Which word is NOT a school subject?",
+           "o": [
+            "breakfast",
+            "history",
+            "geography",
+            "biology"
+           ],
+           "e": "Breakfast — таңғы ас."
+          },
+          "kz_check": true
          },
          {
           "q": "Your father's brother is your ___.",
@@ -758,7 +1420,18 @@
            "grandfather"
           ],
           "a": 0,
-          "e": "Дядя."
+          "e": "Дядя.",
+          "kz": {
+           "q": "Your father's brother is your ___.",
+           "o": [
+            "uncle",
+            "cousin",
+            "nephew",
+            "grandfather"
+           ],
+           "e": "Көке (ағай)."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -772,7 +1445,17 @@
           "e": "cousin — двоюродный брат.",
           "source": "style",
           "check": true,
-          "answer": "cousin"
+          "answer": "cousin",
+          "kz": {
+           "q": "Your mother's sister's son is your ___ (бір сөз).",
+           "hints": [
+            "Ананың әпкесі/сіңлісі — апай (тәте).",
+            "Оның ұлы…"
+           ],
+           "solution": "cousin — немере аға/іні.",
+           "e": "cousin — немере аға/іні.."
+          },
+          "kz_check": true
          },
          {
           "q": "Odd one out:",
@@ -790,7 +1473,23 @@
            "Friday",
            "Sunday"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Odd one out:",
+           "o": [
+            "breakfast",
+            "Monday",
+            "Friday",
+            "Sunday"
+           ],
+           "hints": [
+            "Үш сөз — бір топтан.",
+            "Апта күндері."
+           ],
+           "solution": "breakfast — апта күні емес.",
+           "e": "breakfast — апта күні емес.."
+          },
+          "kz_check": true
          },
          {
           "q": "If today is Wednesday, what day was the day before yesterday?",
@@ -805,12 +1504,31 @@
           "answer": "Monday",
           "accept": [
            "monday"
-          ]
+          ],
+          "kz": {
+           "q": "If today is Wednesday, what day was the day before yesterday?",
+           "hints": [
+            "Yesterday — Tuesday.",
+            "Тағы бір күн бұрын."
+           ],
+           "solution": "Monday.",
+           "e": "Monday.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Лексика: отбасы, мектеп, күн тәртібі",
+        "explain": "Негізгі лексика: отбасы (mother, father, brother, sister, grandparents, aunt, uncle, cousin), мектеп (subject, timetable, classroom, pupil, teacher), күн тәртібі (get up, have breakfast, go to school, do homework, go to bed). Уақыт: It's half past seven (7:30), It's quarter to nine (8:45)."
+       },
+       "kz_check": true
       }
-     ]
+     ],
+     "kz": {
+      "title": "Grammar: негіздер"
+     },
+     "kz_check": true
     }
    ]
   },
@@ -836,7 +1554,18 @@
            "sleeping"
           ],
           "a": 0,
-          "e": "Look! — сейчас."
+          "e": "Look! — сейчас.",
+          "kz": {
+           "q": "Look! The baby ___.",
+           "o": [
+            "is sleeping",
+            "sleeps",
+            "sleep",
+            "sleeping"
+           ],
+           "e": "Look! — қазір."
+          },
+          "kz_check": true
          },
          {
           "q": "I ___ my homework now.",
@@ -847,7 +1576,18 @@
            "doing"
           ],
           "a": 0,
-          "e": "Now — Continuous."
+          "e": "Now — Continuous.",
+          "kz": {
+           "q": "I ___ my homework now.",
+           "o": [
+            "am doing",
+            "do",
+            "does",
+            "doing"
+           ],
+           "e": "Now — Continuous."
+          },
+          "kz_check": true
          },
          {
           "q": "They ___ football every Saturday.",
@@ -858,7 +1598,18 @@
            "playing"
           ],
           "a": 0,
-          "e": "Every Saturday — привычка."
+          "e": "Every Saturday — привычка.",
+          "kz": {
+           "q": "They ___ football every Saturday.",
+           "o": [
+            "play",
+            "are playing",
+            "plays",
+            "playing"
+           ],
+           "e": "Every Saturday — әдет."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -871,7 +1622,18 @@
            "are playing"
           ],
           "a": 0,
-          "e": "Действие в момент речи."
+          "e": "Действие в момент речи.",
+          "kz": {
+           "q": "Listen! Somebody ___ the piano.",
+           "o": [
+            "is playing",
+            "plays",
+            "play",
+            "are playing"
+           ],
+           "e": "Сөйлеу сәтіндегі әрекет."
+          },
+          "kz_check": true
          },
          {
           "q": "She usually ___ tea, but today she ___ coffee.",
@@ -882,7 +1644,18 @@
            "drinks / drinks"
           ],
           "a": 0,
-          "e": "Обычно vs сегодня."
+          "e": "Обычно vs сегодня.",
+          "kz": {
+           "q": "She usually ___ tea, but today she ___ coffee.",
+           "o": [
+            "drinks / is drinking",
+            "is drinking / drinks",
+            "drink / drinks",
+            "drinks / drinks"
+           ],
+           "e": "Әдетте vs бүгін."
+          },
+          "kz_check": true
          },
          {
           "q": "I ___ this film. It's great!",
@@ -893,7 +1666,18 @@
            "liking"
           ],
           "a": 0,
-          "e": "Like — глагол состояния."
+          "e": "Like — глагол состояния.",
+          "kz": {
+           "q": "I ___ this film. It's great!",
+           "o": [
+            "like",
+            "am liking",
+            "likes",
+            "liking"
+           ],
+           "e": "Like — күй етістігі."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -906,7 +1690,18 @@
            "swimmming"
           ],
           "a": 0,
-          "e": "Удвоение согласной."
+          "e": "Удвоение согласной.",
+          "kz": {
+           "q": "swim сөзінің -ing түрі?",
+           "o": [
+            "swimming",
+            "swiming",
+            "swimeing",
+            "swimmming"
+           ],
+           "e": "Дауыссыздың екі еселенуі."
+          },
+          "kz_check": true
          },
          {
           "q": "What ___ you ___ at the moment?",
@@ -917,7 +1712,18 @@
            "are / do"
           ],
           "a": 0,
-          "e": "At the moment — Continuous."
+          "e": "At the moment — Continuous.",
+          "kz": {
+           "q": "What ___ you ___ at the moment?",
+           "o": [
+            "are / doing",
+            "do / do",
+            "does / do",
+            "are / do"
+           ],
+           "e": "At the moment — Continuous."
+          },
+          "kz_check": true
          },
          {
           "q": "Water ___ at 0 °C.",
@@ -928,7 +1734,18 @@
            "freezing"
           ],
           "a": 0,
-          "e": "Научный факт."
+          "e": "Научный факт.",
+          "kz": {
+           "q": "Water ___ at 0 °C.",
+           "o": [
+            "freezes",
+            "is freezing",
+            "freeze",
+            "freezing"
+           ],
+           "e": "Ғылыми факт."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -948,7 +1765,23 @@
            "I'm know the answer.",
            "I knowing the answer."
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қай сөйлем дұрыс?",
+           "o": [
+            "I know the answer.",
+            "I am knowing the answer.",
+            "I'm know the answer.",
+            "I knowing the answer."
+           ],
+           "hints": [
+            "Күй етістіктері (know, like, want, believe) әдетте Continuous-та қолданылмайды.",
+            "Stative verbs."
+           ],
+           "solution": "know — күй етістігі: I know.",
+           "e": "know — күй етістігі: I know.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите: «Look! The children ___ in the garden.»",
@@ -966,7 +1799,23 @@
            "plays",
            "played"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «Look! The children ___ in the garden.»",
+           "o": [
+            "are playing",
+            "play",
+            "plays",
+            "played"
+           ],
+           "hints": [
+            "Look! — қазіргі әрекет.",
+            "Present Continuous."
+           ],
+           "solution": "are playing.",
+           "e": "are playing.."
+          },
+          "kz_check": true
          },
          {
           "q": "В каком предложении think — действие (можно Continuous)?",
@@ -984,10 +1833,32 @@
            "I'm thinking it's a good idea.",
            "I'm thinking so."
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қай сөйлемде think — әрекет (Continuous болуы мүмкін)?",
+           "o": [
+            "I'm thinking about the holidays.",
+            "I'm thinking you are right.",
+            "I'm thinking it's a good idea.",
+            "I'm thinking so."
+           ],
+           "hints": [
+            "think = «санау, ойлау (пікір)» — күй.",
+            "think about = «ойлану» — әрекет."
+           ],
+           "solution": "think about (ойлану) — процесс, сондықтан Continuous мүмкін.",
+           "e": "think about (ойлану) — процесс, сондықтан Continuous мүмкін.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Present Continuous және Present Simple",
+        "explain": "Present Continuous (am/is/are + етістік-ing) қазір немесе уақытша болып жатқан әрекетті сипаттайды: I am reading now. Present Simple — әдеттер мен фактілер. Continuous белгілері: now, at the moment, look!, listen! Күй етістіктері (like, know, want, believe) әдетте Continuous-та қолданылмайды.",
+        "formula": "am/is/are + V-ing"
+       },
+       "kz_check": true
       },
       {
        "id": "e6-past-simple",
@@ -1006,7 +1877,18 @@
            "visiting"
           ],
           "a": 0,
-          "e": "Yesterday — Past Simple."
+          "e": "Yesterday — Past Simple.",
+          "kz": {
+           "q": "Yesterday I ___ my grandmother.",
+           "o": [
+            "visited",
+            "visit",
+            "visits",
+            "visiting"
+           ],
+           "e": "Yesterday — Past Simple."
+          },
+          "kz_check": true
          },
          {
           "q": "Past Simple от go?",
@@ -1017,7 +1899,18 @@
            "going"
           ],
           "a": 0,
-          "e": "Неправильный глагол."
+          "e": "Неправильный глагол.",
+          "kz": {
+           "q": "go етістігінің Past Simple түрі?",
+           "o": [
+            "went",
+            "goed",
+            "gone",
+            "going"
+           ],
+           "e": "Бұрыс етістік."
+          },
+          "kz_check": true
          },
          {
           "q": "___ you watch TV yesterday?",
@@ -1028,7 +1921,18 @@
            "Does"
           ],
           "a": 0,
-          "e": "Вопрос в Past Simple."
+          "e": "Вопрос в Past Simple.",
+          "kz": {
+           "q": "___ you watch TV yesterday?",
+           "o": [
+            "Did",
+            "Do",
+            "Were",
+            "Does"
+           ],
+           "e": "Past Simple-дегі сұрақ."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -1041,7 +1945,18 @@
            "doesn't come"
           ],
           "a": 0,
-          "e": "После didn't — начальная форма."
+          "e": "После didn't — начальная форма.",
+          "kz": {
+           "q": "She ___ to the party last night.",
+           "o": [
+            "didn't come",
+            "didn't came",
+            "not came",
+            "doesn't come"
+           ],
+           "e": "didn't-тен кейін — бастапқы түр."
+          },
+          "kz_check": true
          },
          {
           "q": "Past Simple от buy?",
@@ -1052,7 +1967,18 @@
            "buy"
           ],
           "a": 0,
-          "e": "Buy — bought; bring — brought."
+          "e": "Buy — bought; bring — brought.",
+          "kz": {
+           "q": "buy етістігінің Past Simple түрі?",
+           "o": [
+            "bought",
+            "buyed",
+            "brought",
+            "buy"
+           ],
+           "e": "Buy — bought; bring — brought."
+          },
+          "kz_check": true
          },
          {
           "q": "We ___ in Astana two years ago.",
@@ -1063,7 +1989,18 @@
            "did"
           ],
           "a": 0,
-          "e": "We — were."
+          "e": "We — were.",
+          "kz": {
+           "q": "We ___ in Astana two years ago.",
+           "o": [
+            "were",
+            "was",
+            "are",
+            "did"
+           ],
+           "e": "We — were."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -1076,7 +2013,18 @@
            "stopping"
           ],
           "a": 0,
-          "e": "Удвоение согласной."
+          "e": "Удвоение согласной.",
+          "kz": {
+           "q": "stop етістігінің Past Simple түрі?",
+           "o": [
+            "stopped",
+            "stoped",
+            "stopt",
+            "stopping"
+           ],
+           "e": "Дауыссыздың екі еселенуі."
+          },
+          "kz_check": true
          },
          {
           "q": "Past Simple от study?",
@@ -1087,7 +2035,18 @@
            "studing"
           ],
           "a": 0,
-          "e": "y → ied."
+          "e": "y → ied.",
+          "kz": {
+           "q": "study етістігінің Past Simple түрі?",
+           "o": [
+            "studied",
+            "studyed",
+            "studed",
+            "studing"
+           ],
+           "e": "y → ied."
+          },
+          "kz_check": true
          },
          {
           "q": "Where ___ you ___ your holidays?",
@@ -1098,7 +2057,18 @@
            "were / spend"
           ],
           "a": 0,
-          "e": "Did + начальная форма."
+          "e": "Did + начальная форма.",
+          "kz": {
+           "q": "Where ___ you ___ your holidays?",
+           "o": [
+            "did / spend",
+            "did / spent",
+            "do / spent",
+            "were / spend"
+           ],
+           "e": "Did + бастапқы түр."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -1112,7 +2082,17 @@
           "e": "caught.",
           "source": "style",
           "check": true,
-          "answer": "caught"
+          "answer": "caught",
+          "kz": {
+           "q": "«catch» етістігінің екінші түрін жазыңыз.",
+           "hints": [
+            "Бұрыс етістік.",
+            "catch — caught — caught."
+           ],
+           "solution": "caught.",
+           "e": "caught.."
+          },
+          "kz_check": true
          },
          {
           "q": "Напишите вторую форму глагола «lie» в значении «лежать».",
@@ -1124,7 +2104,17 @@
           "e": "lay.",
           "source": "style",
           "check": true,
-          "answer": "lay"
+          "answer": "lay",
+          "kz": {
+           "q": "«lie» етістігінің «жату» мағынасындағы екінші түрін жазыңыз.",
+           "hints": [
+            "lie (жату) — lay — lain.",
+            "lie (өтірік айту) — lied — lied етістігімен шатастырмаңыз."
+           ],
+           "solution": "lay.",
+           "e": "lay.."
+          },
+          "kz_check": true
          },
          {
           "q": "Найдите ошибку: «Did you saw the film yesterday?»",
@@ -1142,10 +2132,32 @@
            "yesterday → today",
            "ошибки нет"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қатені табыңыз: «Did you saw the film yesterday?»",
+           "o": [
+            "saw → see",
+            "Did → Do",
+            "yesterday → today",
+            "қате жоқ"
+           ],
+           "hints": [
+            "did-тен кейін — to-сыз инфинитив.",
+            "Did өткенді көрсетіп тұр."
+           ],
+           "solution": "Did you see…?",
+           "e": "Did you see…?."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Past Simple: дұрыс және бұрыс етістіктер",
+        "explain": "Past Simple өткен шақтағы аяқталған әрекеттерді сипаттайды: I visited Almaty last summer. Дұрыс етістіктер -ed алады (play → played, stop → stopped), бұрыс етістіктердің ерекше түрлері бар (go → went, see → saw, buy → bought). Сұрақтар мен болымсыздар — did-пен: Did you see it? I didn't go. Белгілері: yesterday, last week, ago, in 2020.",
+        "formula": "V-ed / 2-түр;  Did … + V?  didn't + V"
+       },
+       "kz_check": true
       },
       {
        "id": "e6-quantifiers",
@@ -1163,7 +2175,18 @@
            "a"
           ],
           "a": 0,
-          "e": "Утверждение, неисчисляемое."
+          "e": "Утверждение, неисчисляемое.",
+          "kz": {
+           "q": "There is ___ milk in the fridge.",
+           "o": [
+            "some",
+            "any",
+            "many",
+            "a"
+           ],
+           "e": "Хабарлы сөйлем, саналмайтын."
+          },
+          "kz_check": true
          },
          {
           "q": "Are there ___ apples?",
@@ -1174,7 +2197,18 @@
            "a"
           ],
           "a": 0,
-          "e": "Вопрос — any."
+          "e": "Вопрос — any.",
+          "kz": {
+           "q": "Are there ___ apples?",
+           "o": [
+            "any",
+            "some",
+            "much",
+            "a"
+           ],
+           "e": "Сұрақ — any."
+          },
+          "kz_check": true
          },
          {
           "q": "How ___ books do you have?",
@@ -1185,7 +2219,18 @@
            "some"
           ],
           "a": 0,
-          "e": "Books — исчисляемое."
+          "e": "Books — исчисляемое.",
+          "kz": {
+           "q": "How ___ books do you have?",
+           "o": [
+            "many",
+            "much",
+            "any",
+            "some"
+           ],
+           "e": "Books — саналатын."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -1198,7 +2243,18 @@
            "few"
           ],
           "a": 0,
-          "e": "Money — неисчисляемое."
+          "e": "Money — неисчисляемое.",
+          "kz": {
+           "q": "How ___ money do you need?",
+           "o": [
+            "much",
+            "many",
+            "a",
+            "few"
+           ],
+           "e": "Money — саналмайтын."
+          },
+          "kz_check": true
          },
          {
           "q": "There aren't ___ students in the classroom.",
@@ -1209,7 +2265,18 @@
            "a"
           ],
           "a": 0,
-          "e": "Отрицание."
+          "e": "Отрицание.",
+          "kz": {
+           "q": "There aren't ___ students in the classroom.",
+           "o": [
+            "any",
+            "some",
+            "much",
+            "a"
+           ],
+           "e": "Болымсыз."
+          },
+          "kz_check": true
          },
          {
           "q": "Which noun is uncountable?",
@@ -1220,7 +2287,18 @@
            "friend"
           ],
           "a": 0,
-          "e": "Information не имеет множественного числа."
+          "e": "Information не имеет множественного числа.",
+          "kz": {
+           "q": "Which noun is uncountable?",
+           "o": [
+            "information",
+            "chair",
+            "pencil",
+            "friend"
+           ],
+           "e": "Information-ның көпше түрі жоқ."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -1233,7 +2311,18 @@
            "little"
           ],
           "a": 0,
-          "e": "A few — с исчисляемыми."
+          "e": "A few — с исчисляемыми.",
+          "kz": {
+           "q": "I have ___ friends in Almaty (аз, бірақ бар).",
+           "o": [
+            "a few",
+            "a little",
+            "few",
+            "little"
+           ],
+           "e": "A few — саналатындармен."
+          },
+          "kz_check": true
          },
          {
           "q": "There's ___ sugar left (немного).",
@@ -1244,7 +2333,18 @@
            "few"
           ],
           "a": 0,
-          "e": "A little — с неисчисляемыми."
+          "e": "A little — с неисчисляемыми.",
+          "kz": {
+           "q": "There's ___ sugar left (аздап).",
+           "o": [
+            "a little",
+            "a few",
+            "many",
+            "few"
+           ],
+           "e": "A little — саналмайтындармен."
+          },
+          "kz_check": true
          },
          {
           "q": "Could I have ___ water, please?",
@@ -1255,7 +2355,18 @@
            "a"
           ],
           "a": 0,
-          "e": "Вежливая просьба — some."
+          "e": "Вежливая просьба — some.",
+          "kz": {
+           "q": "Could I have ___ water, please?",
+           "o": [
+            "some",
+            "any",
+            "many",
+            "a"
+           ],
+           "e": "Сыпайы өтініш — some."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -1275,7 +2386,23 @@
            "a few",
            "many"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «There is ___ milk left — we need to buy some.»",
+           "o": [
+            "little",
+            "few",
+            "a few",
+            "many"
+           ],
+           "hints": [
+            "milk — саналмайтын.",
+            "Дерлік жоқ."
+           ],
+           "solution": "little milk — сүт дерлік жоқ.",
+           "e": "little milk — сүт дерлік жоқ.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите: «I have ___ friends here, so I'm not lonely.»",
@@ -1293,7 +2420,23 @@
            "little",
            "a little"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «I have ___ friends here, so I'm not lonely.»",
+           "o": [
+            "a few",
+            "few",
+            "little",
+            "a little"
+           ],
+           "hints": [
+            "friends — саналатын.",
+            "Бірнешеуі бар — жақсы."
+           ],
+           "solution": "a few — бірнешеу (жағымды); few — аз (жағымсыз).",
+           "e": "a few — бірнешеу (жағымды); few — аз (жағымсыз).."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите: «___ of the two answers is correct — both are wrong.»",
@@ -1311,10 +2454,31 @@
            "Either",
            "Both"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «___ of the two answers is correct — both are wrong.»",
+           "o": [
+            "Neither",
+            "None",
+            "Either",
+            "Both"
+           ],
+           "hints": [
+            "Әңгіме екі нұсқа туралы.",
+            "Екеуінің ешқайсысы."
+           ],
+           "solution": "Neither — екеуінің ешқайсысы; None — үш және одан көптен.",
+           "e": "Neither — екеуінің ешқайсысы; None — үш және одан көптен.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Саналатын және саналмайтын. Some/any, much/many",
+        "explain": "Саналатын зат есімдерді санауға болады (an apple, two apples), саналмайтындарды — жоқ (water, money, bread, advice). Some — хабарлы сөйлемдерде, any — сұрақтар мен болымсыздарда. Many — саналатындармен (many books), much — саналмайтындармен (much time), a lot of — екеуімен де."
+       },
+       "kz_check": true
       },
       {
        "id": "e6-comparison",
@@ -1332,7 +2496,18 @@
            "taller than"
           ],
           "a": 0,
-          "e": "Короткое — -er."
+          "e": "Короткое — -er.",
+          "kz": {
+           "q": "tall сөзінің салыстырмалы шырайы?",
+           "o": [
+            "taller",
+            "more tall",
+            "tallest",
+            "taller than"
+           ],
+           "e": "Қысқа — -er."
+          },
+          "kz_check": true
          },
          {
           "q": "Превосходная степень от good?",
@@ -1343,7 +2518,18 @@
            "the most good"
           ],
           "a": 0,
-          "e": "Исключение."
+          "e": "Исключение.",
+          "kz": {
+           "q": "good сөзінің күшейтпелі шырайы?",
+           "o": [
+            "the best",
+            "the goodest",
+            "the better",
+            "the most good"
+           ],
+           "e": "Ерекшелік."
+          },
+          "kz_check": true
          },
          {
           "q": "Astana is ___ than Taraz.",
@@ -1354,7 +2540,18 @@
            "big"
           ],
           "a": 0,
-          "e": "Удвоение g."
+          "e": "Удвоение g.",
+          "kz": {
+           "q": "Astana is ___ than Taraz.",
+           "o": [
+            "bigger",
+            "more big",
+            "biggest",
+            "big"
+           ],
+           "e": "g екі еселенеді."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -1367,7 +2564,18 @@
            "interesting"
           ],
           "a": 0,
-          "e": "Длинное — more."
+          "e": "Длинное — more.",
+          "kz": {
+           "q": "This book is ___ than that one.",
+           "o": [
+            "more interesting",
+            "interestinger",
+            "most interesting",
+            "interesting"
+           ],
+           "e": "Ұзын — more."
+          },
+          "kz_check": true
          },
          {
           "q": "Сравнительная степень от bad?",
@@ -1378,7 +2586,18 @@
            "more bad"
           ],
           "a": 0,
-          "e": "Исключение."
+          "e": "Исключение.",
+          "kz": {
+           "q": "bad сөзінің салыстырмалы шырайы?",
+           "o": [
+            "worse",
+            "badder",
+            "worst",
+            "more bad"
+           ],
+           "e": "Ерекшелік."
+          },
+          "kz_check": true
          },
          {
           "q": "Khan Tengri is ___ mountain in Kazakhstan.",
@@ -1389,7 +2608,18 @@
            "more high"
           ],
           "a": 0,
-          "e": "Превосходная степень с the."
+          "e": "Превосходная степень с the.",
+          "kz": {
+           "q": "Khan Tengri is ___ mountain in Kazakhstan.",
+           "o": [
+            "the highest",
+            "the higher",
+            "highest",
+            "more high"
+           ],
+           "e": "the-мен күшейтпелі шырай."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -1402,7 +2632,18 @@
            "happiest"
           ],
           "a": 0,
-          "e": "y → i."
+          "e": "y → i.",
+          "kz": {
+           "q": "happy сөзінің салыстырмалы шырайы?",
+           "o": [
+            "happier",
+            "more happy",
+            "happyer",
+            "happiest"
+           ],
+           "e": "y → i."
+          },
+          "kz_check": true
          },
          {
           "q": "My bag is as ___ as yours.",
@@ -1413,7 +2654,18 @@
            "more heavy"
           ],
           "a": 0,
-          "e": "As + исходная форма + as."
+          "e": "As + исходная форма + as.",
+          "kz": {
+           "q": "My bag is as ___ as yours.",
+           "o": [
+            "heavy",
+            "heavier",
+            "heaviest",
+            "more heavy"
+           ],
+           "e": "As + бастапқы түр + as."
+          },
+          "kz_check": true
          },
          {
           "q": "This is ___ day of my life!",
@@ -1424,7 +2676,18 @@
            "the goodest"
           ],
           "a": 0,
-          "e": "Превосходная степень."
+          "e": "Превосходная степень.",
+          "kz": {
+           "q": "This is ___ day of my life!",
+           "o": [
+            "the best",
+            "the better",
+            "best",
+            "the goodest"
+           ],
+           "e": "Күшейтпелі шырай."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -1438,7 +2701,17 @@
           "e": "the worst.",
           "source": "style",
           "check": true,
-          "answer": "worst"
+          "answer": "worst",
+          "kz": {
+           "q": "Дұрыс түрін жазыңыз: «This is the ___ (bad) mark I've ever got.»",
+           "hints": [
+            "Күшейтпелі шырай.",
+            "bad — worse — …"
+           ],
+           "solution": "the worst.",
+           "e": "the worst.."
+          },
+          "kz_check": true
          },
          {
           "q": "Впишите одно слово: «The more you practise, the ___ you play.» (good)",
@@ -1450,7 +2723,17 @@
           "e": "The more…, the better…",
           "source": "style",
           "check": true,
-          "answer": "better"
+          "answer": "better",
+          "kz": {
+           "q": "Бір сөз жазыңыз: «The more you practise, the ___ you play.» (good)",
+           "hints": [
+            "the + салыстырмалы…, the + салыстырмалы құрылымы.",
+            "good — better."
+           ],
+           "solution": "The more…, the better…",
+           "e": "The more…, the better…."
+          },
+          "kz_check": true
          },
          {
           "q": "Какое предложение верно?",
@@ -1468,10 +2751,31 @@
            "He is more talenteder than his brother.",
            "He is most talented than his brother."
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қай сөйлем дұрыс?",
+           "o": [
+            "He is far more talented than his brother.",
+            "He is very more talented than his brother.",
+            "He is more talenteder than his brother.",
+            "He is most talented than his brother."
+           ],
+           "hints": [
+            "Салыстырмалы шырайды күшейткіштер: much, far, a lot.",
+            "Very онымен қолданылмайды."
+           ],
+           "solution": "far more talented — дұрыс; very more — қате.",
+           "e": "far more talented — дұрыс; very more — қате.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Сын есімдердің шырай түрлері",
+        "explain": "Қысқа сын есімдер: -er және -est (tall — taller — the tallest), екі еселенумен (big — bigger) және y → i (happy — happier). Ұзындары: more және the most (more interesting, the most interesting). Ерекшеліктер: good — better — the best, bad — worse — the worst, far — farther/further. As … as — «… сияқты, тең»."
+       },
+       "kz_check": true
       },
       {
        "id": "e6-vocab",
@@ -1489,7 +2793,18 @@
            "snowy"
           ],
           "a": 0,
-          "e": "Sun + -ny."
+          "e": "Sun + -ny.",
+          "kz": {
+           "q": "«Күн ашық» қалай айтылады?",
+           "o": [
+            "sunny",
+            "rainy",
+            "windy",
+            "snowy"
+           ],
+           "e": "Sun + -ny."
+          },
+          "kz_check": true
          },
          {
           "q": "Which is a vegetable?",
@@ -1500,7 +2815,18 @@
            "pear"
           ],
           "a": 0,
-          "e": "Морковь — овощ."
+          "e": "Морковь — овощ.",
+          "kz": {
+           "q": "Which is a vegetable?",
+           "o": [
+            "carrot",
+            "apple",
+            "banana",
+            "pear"
+           ],
+           "e": "Сәбіз — көкөніс."
+          },
+          "kz_check": true
          },
          {
           "q": "Обед по-английски?",
@@ -1511,7 +2837,18 @@
            "supper"
           ],
           "a": 0,
-          "e": "Lunch — середина дня."
+          "e": "Lunch — середина дня.",
+          "kz": {
+           "q": "Ағылшынша түскі ас?",
+           "o": [
+            "lunch",
+            "breakfast",
+            "dinner",
+            "supper"
+           ],
+           "e": "Lunch — күннің ортасы."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -1524,7 +2861,18 @@
            "dry"
           ],
           "a": 0,
-          "e": "Зонт — от дождя."
+          "e": "Зонт — от дождя.",
+          "kz": {
+           "q": "It's ___ today, take an umbrella.",
+           "o": [
+            "rainy",
+            "sunny",
+            "hot",
+            "dry"
+           ],
+           "e": "Қолшатыр — жаңбырдан."
+          },
+          "kz_check": true
          },
          {
           "q": "Which word means «облачно»?",
@@ -1535,7 +2883,18 @@
            "stormy"
           ],
           "a": 0,
-          "e": "Cloud — облако."
+          "e": "Cloud — облако.",
+          "kz": {
+           "q": "Қай сөз «бұлтты» дегенді білдіреді?",
+           "o": [
+            "cloudy",
+            "foggy",
+            "windy",
+            "stormy"
+           ],
+           "e": "Cloud — бұлт."
+          },
+          "kz_check": true
          },
          {
           "q": "Beshbarmak is a traditional dish of ___.",
@@ -1546,7 +2905,18 @@
            "Mexico"
           ],
           "a": 0,
-          "e": "Национальное блюдо."
+          "e": "Национальное блюдо.",
+          "kz": {
+           "q": "Beshbarmak is a traditional dish of ___.",
+           "o": [
+            "Kazakhstan",
+            "Italy",
+            "Japan",
+            "Mexico"
+           ],
+           "e": "Ұлттық тағам."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -1559,7 +2929,18 @@
            "tropical"
           ],
           "a": 0,
-          "e": "Мороз."
+          "e": "Мороз.",
+          "kz": {
+           "q": "What's the weather like? — It's ___ and minus fifteen.",
+           "o": [
+            "frosty",
+            "humid",
+            "hot",
+            "tropical"
+           ],
+           "e": "Аяз."
+          },
+          "kz_check": true
          },
          {
           "q": "Choose the odd one out:",
@@ -1570,7 +2951,18 @@
            "skiing"
           ],
           "a": 0,
-          "e": "Chess — не физический спорт."
+          "e": "Chess — не физический спорт.",
+          "kz": {
+           "q": "Choose the odd one out:",
+           "o": [
+            "chess",
+            "swimming",
+            "skating",
+            "skiing"
+           ],
+           "e": "Chess — дене спорты емес."
+          },
+          "kz_check": true
          },
          {
           "q": "«Пить чай с молоком» — как сказать правильно?",
@@ -1581,7 +2973,18 @@
            "drink milk tea with"
           ],
           "a": 0,
-          "e": "With — «с»."
+          "e": "With — «с».",
+          "kz": {
+           "q": "«Сүт қосылған шай ішу» — қалай дұрыс айтылады?",
+           "o": [
+            "drink tea with milk",
+            "drink tea on milk",
+            "drink tea in milk",
+            "drink milk tea with"
+           ],
+           "e": "With — «-мен, қосып»."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -1601,7 +3004,23 @@
            "give back",
            "take"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Дұрыс сөзді таңдаңыз: «Can you ___ me your pen?» (уақытша беру)",
+           "o": [
+            "lend",
+            "borrow",
+            "give back",
+            "take"
+           ],
+           "hints": [
+            "lend — қарызға беру, borrow — қарызға алу.",
+            "Саған беруін сұрап тұрсың."
+           ],
+           "solution": "lend me.",
+           "e": "lend me.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите: «She ___ a mistake in the test.»",
@@ -1619,7 +3038,23 @@
            "took",
            "had"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «She ___ a mistake in the test.»",
+           "o": [
+            "made",
+            "did",
+            "took",
+            "had"
+           ],
+           "hints": [
+            "Тұрақты тіркес.",
+            "make a mistake."
+           ],
+           "solution": "make a mistake.",
+           "e": "make a mistake.."
+          },
+          "kz_check": true
          },
          {
           "q": "Odd one out:",
@@ -1637,10 +3072,31 @@
            "cabbage",
            "cucumber"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Odd one out:",
+           "o": [
+            "cupboard",
+            "carrot",
+            "cabbage",
+            "cucumber"
+           ],
+           "hints": [
+            "Үшеуі — көкөніс.",
+            "Шкаф — тағам емес."
+           ],
+           "solution": "cupboard — шкаф.",
+           "e": "cupboard — шкаф.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Лексика: тағам, ауа райы, бос уақыт",
+        "explain": "Тағам: breakfast, lunch, dinner, vegetables, fruit, meat, bread, soup; Қазақстанның ұлттық тағамдары — beshbarmak, baursaks, kumys. Ауа райы: sunny, rainy, windy, snowy, cloudy, foggy; temperature, degrees. Хобби: reading, drawing, playing chess, swimming, skating."
+       },
+       "kz_check": true
       }
      ]
     }
@@ -1667,7 +3123,18 @@
            "going"
           ],
           "a": 0,
-          "e": "Мнение — will."
+          "e": "Мнение — will.",
+          "kz": {
+           "q": "I think it ___ snow tomorrow.",
+           "o": [
+            "will",
+            "is going",
+            "is",
+            "going"
+           ],
+           "e": "Пікір — will."
+          },
+          "kz_check": true
          },
          {
           "q": "We ___ visit our grandma next week (план).",
@@ -1678,7 +3145,18 @@
            "are go to"
           ],
           "a": 0,
-          "e": "Заранее решённый план."
+          "e": "Заранее решённый план.",
+          "kz": {
+           "q": "We ___ visit our grandma next week (жоспар).",
+           "o": [
+            "are going to",
+            "will to",
+            "going",
+            "are go to"
+           ],
+           "e": "Алдын ала шешілген жоспар."
+          },
+          "kz_check": true
          },
          {
           "q": "The phone is ringing. — I ___ answer it!",
@@ -1689,7 +3167,18 @@
            "do"
           ],
           "a": 0,
-          "e": "Решение в момент речи."
+          "e": "Решение в момент речи.",
+          "kz": {
+           "q": "The phone is ringing. — I ___ answer it!",
+           "o": [
+            "'ll",
+            "am going to",
+            "am",
+            "do"
+           ],
+           "e": "Сөйлеу сәтіндегі шешім."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -1702,7 +3191,18 @@
            "rains"
           ],
           "a": 0,
-          "e": "Видимые признаки."
+          "e": "Видимые признаки.",
+          "kz": {
+           "q": "Look at those clouds! It ___ rain.",
+           "o": [
+            "is going to",
+            "will",
+            "is",
+            "rains"
+           ],
+           "e": "Көрініп тұрған белгілер."
+          },
+          "kz_check": true
          },
          {
           "q": "___ you help me with this box?",
@@ -1713,7 +3213,18 @@
            "Going"
           ],
           "a": 0,
-          "e": "Просьба."
+          "e": "Просьба.",
+          "kz": {
+           "q": "___ you help me with this box?",
+           "o": [
+            "Will",
+            "Are",
+            "Do",
+            "Going"
+           ],
+           "e": "Өтініш."
+          },
+          "kz_check": true
          },
          {
           "q": "Отрицание will?",
@@ -1724,7 +3235,18 @@
            "don't will"
           ],
           "a": 0,
-          "e": "Will not → won't."
+          "e": "Will not → won't.",
+          "kz": {
+           "q": "will-дің болымсыз түрі?",
+           "o": [
+            "won't",
+            "willn't",
+            "will no",
+            "don't will"
+           ],
+           "e": "Will not → won't."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -1737,7 +3259,18 @@
            "leave"
           ],
           "a": 0,
-          "e": "Расписание — Present Simple."
+          "e": "Расписание — Present Simple.",
+          "kz": {
+           "q": "The train ___ at 6:15 tomorrow (кесте).",
+           "o": [
+            "leaves",
+            "will leaving",
+            "is going leave",
+            "leave"
+           ],
+           "e": "Кесте — Present Simple."
+          },
+          "kz_check": true
          },
          {
           "q": "I ___ my cousin tonight. We arranged it yesterday.",
@@ -1748,7 +3281,18 @@
            "meets"
           ],
           "a": 0,
-          "e": "Договорённость — Present Continuous."
+          "e": "Договорённость — Present Continuous.",
+          "kz": {
+           "q": "I ___ my cousin tonight. We arranged it yesterday.",
+           "o": [
+            "am meeting",
+            "meet",
+            "will meeting",
+            "meets"
+           ],
+           "e": "Келісім — Present Continuous."
+          },
+          "kz_check": true
          },
          {
           "q": "Which is a promise?",
@@ -1759,7 +3303,18 @@
            "The film starts at 7."
           ],
           "a": 0,
-          "e": "Обещание — will."
+          "e": "Обещание — will.",
+          "kz": {
+           "q": "Which is a promise?",
+           "o": [
+            "I'll never forget you.",
+            "I'm going to study medicine.",
+            "It's going to fall!",
+            "The film starts at 7."
+           ],
+           "e": "Уәде — will."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -1779,7 +3334,23 @@
            "rains",
            "is raining"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «Look at those clouds! It ___ rain.»",
+           "o": [
+            "is going to",
+            "will",
+            "rains",
+            "is raining"
+           ],
+           "hints": [
+            "Қазір айқын белгілер бар.",
+            "Айқын нәрсеге негізделген болжам."
+           ],
+           "solution": "be going to — көрініп тұрған белгілер бойынша болжам.",
+           "e": "be going to — көрініп тұрған белгілер бойынша болжам.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите: «I'll call you as soon as I ___ home.»",
@@ -1797,7 +3368,23 @@
            "am going to get",
            "got"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «I'll call you as soon as I ___ home.»",
+           "o": [
+            "get",
+            "will get",
+            "am going to get",
+            "got"
+           ],
+           "hints": [
+            "as soon as, when, if-тен кейін келер шақ мағынасында…",
+            "…Present Simple қолданылады."
+           ],
+           "solution": "as soon as I get home.",
+           "e": "as soon as I get home.."
+          },
+          "kz_check": true
          },
          {
           "q": "«The train ___ at 6:45 tomorrow morning.» (расписание)",
@@ -1815,10 +3402,31 @@
            "is going to leave",
            "has left"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«The train ___ at 6:45 tomorrow morning.» (кесте)",
+           "o": [
+            "leaves",
+            "will be leaving",
+            "is going to leave",
+            "has left"
+           ],
+           "hints": [
+            "Көлік кестесі.",
+            "Келер шақ мағынасындағы Present Simple."
+           ],
+           "solution": "leaves — кесте.",
+           "e": "leaves — кесте.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Келер шақ: will және be going to",
+        "explain": "Will сөйлеу сәтіндегі шешімдер, уәделер және дәлелсіз болжамдар үшін қолданылады: I'll help you. It will be cold tomorrow, I think. Be going to — жоспарлар мен көрініп тұрған белгілер бойынша болжамдар үшін: I'm going to visit Almaty. Look at the clouds — it's going to rain. Кестелер үшін Present Simple, келісімдер үшін Present Continuous қолданылады."
+       },
+       "kz_check": true
       },
       {
        "id": "e7-present-perfect",
@@ -1837,7 +3445,18 @@
            "did / done"
           ],
           "a": 0,
-          "e": "I have + V3."
+          "e": "I have + V3.",
+          "kz": {
+           "q": "I ___ already ___ my homework.",
+           "o": [
+            "have / done",
+            "has / done",
+            "have / did",
+            "did / done"
+           ],
+           "e": "I have + V3."
+          },
+          "kz_check": true
          },
          {
           "q": "She ___ never ___ to London.",
@@ -1848,7 +3467,18 @@
            "is / been"
           ],
           "a": 0,
-          "e": "She has."
+          "e": "She has.",
+          "kz": {
+           "q": "She ___ never ___ to London.",
+           "o": [
+            "has / been",
+            "have / been",
+            "has / went",
+            "is / been"
+           ],
+           "e": "She has."
+          },
+          "kz_check": true
          },
          {
           "q": "3-я форма от write?",
@@ -1859,7 +3489,18 @@
            "writing"
           ],
           "a": 0,
-          "e": "write — wrote — written."
+          "e": "write — wrote — written.",
+          "kz": {
+           "q": "write етістігінің 3-түрі?",
+           "o": [
+            "written",
+            "wrote",
+            "writed",
+            "writing"
+           ],
+           "e": "write — wrote — written."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -1872,7 +3513,18 @@
            "ago"
           ],
           "a": 0,
-          "e": "Опыт в жизни."
+          "e": "Опыт в жизни.",
+          "kz": {
+           "q": "Have you ___ seen a camel?",
+           "o": [
+            "ever",
+            "yet",
+            "since",
+            "ago"
+           ],
+           "e": "Өмірдегі тәжірибе."
+          },
+          "kz_check": true
          },
          {
           "q": "I haven't finished ___.",
@@ -1883,7 +3535,18 @@
            "just"
           ],
           "a": 0,
-          "e": "Yet — в отрицаниях в конце."
+          "e": "Yet — в отрицаниях в конце.",
+          "kz": {
+           "q": "I haven't finished ___.",
+           "o": [
+            "yet",
+            "already",
+            "ever",
+            "just"
+           ],
+           "e": "Yet — болымсыздарда соңында."
+          },
+          "kz_check": true
          },
          {
           "q": "He ___ in Astana since 2020.",
@@ -1894,7 +3557,18 @@
            "is living"
           ],
           "a": 0,
-          "e": "Since — Present Perfect."
+          "e": "Since — Present Perfect.",
+          "kz": {
+           "q": "He ___ in Astana since 2020.",
+           "o": [
+            "has lived",
+            "lived",
+            "lives",
+            "is living"
+           ],
+           "e": "Since — Present Perfect."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -1907,7 +3581,18 @@
            "seen"
           ],
           "a": 0,
-          "e": "Yesterday — Past Simple."
+          "e": "Yesterday — Past Simple.",
+          "kz": {
+           "q": "I ___ him yesterday.",
+           "o": [
+            "saw",
+            "have seen",
+            "has seen",
+            "seen"
+           ],
+           "e": "Yesterday — Past Simple."
+          },
+          "kz_check": true
          },
          {
           "q": "We have known each other ___ ten years.",
@@ -1918,7 +3603,18 @@
            "during"
           ],
           "a": 0,
-          "e": "For — период."
+          "e": "For — период.",
+          "kz": {
+           "q": "We have known each other ___ ten years.",
+           "o": [
+            "for",
+            "since",
+            "ago",
+            "during"
+           ],
+           "e": "For — кезең."
+          },
+          "kz_check": true
          },
          {
           "q": "She has ___ left. You've missed her.",
@@ -1929,7 +3625,18 @@
            "since"
           ],
           "a": 0,
-          "e": "Just — только что."
+          "e": "Just — только что.",
+          "kz": {
+           "q": "She has ___ left. You've missed her.",
+           "o": [
+            "just",
+            "yet",
+            "ever",
+            "since"
+           ],
+           "e": "Just — жаңа ғана."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -1949,7 +3656,23 @@
            "lived",
            "am living"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «I ___ here since 2020.»",
+           "o": [
+            "have lived",
+            "live",
+            "lived",
+            "am living"
+           ],
+           "hints": [
+            "since — белгілі бір сәттен қазірге дейін.",
+            "Present Perfect."
+           ],
+           "solution": "have lived.",
+           "e": "have lived.."
+          },
+          "kz_check": true
          },
          {
           "q": "Какое предложение неверно?",
@@ -1967,7 +3690,23 @@
            "I have just seen him.",
            "Have you ever seen him?"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қай сөйлем дұрыс емес?",
+           "o": [
+            "I have seen him yesterday.",
+            "I have never seen him.",
+            "I have just seen him.",
+            "Have you ever seen him?"
+           ],
+           "hints": [
+            "Yesterday — өткендегі нақты уақыт.",
+            "Онымен Past Simple керек."
+           ],
+           "solution": "yesterday-мен — Past Simple: I saw him yesterday.",
+           "e": "yesterday-мен — Past Simple: I saw him yesterday.."
+          },
+          "kz_check": true
          },
          {
           "q": "«She ___ to London.» (Она сейчас в Лондоне.)",
@@ -1985,10 +3724,32 @@
            "went",
            "goes"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«She ___ to London.» (Ол қазір Лондонда.)",
+           "o": [
+            "has gone",
+            "has been",
+            "went",
+            "goes"
+           ],
+           "hints": [
+            "has been — барып, қайтып келді.",
+            "has gone — кетіп, әлі сонда."
+           ],
+           "solution": "has gone — кетті және әлі қайтқан жоқ.",
+           "e": "has gone — кетті және әлі қайтқан жоқ.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Present Perfect",
+        "explain": "Present Perfect (have/has + етістіктің 3-түрі) өткенді қазіргімен байланыстырады: уақыт емес, нәтиже немесе тәжірибе маңызды. I have lost my key (қазір кілт жоқ). Have you ever been to Turkistan? Белгілері: ever, never, already, yet, just, since, for. Өткендегі нақты уақытпен (yesterday, in 2020) Past Simple қолданылады.",
+        "formula": "have/has + V3"
+       },
+       "kz_check": true
       },
       {
        "id": "e7-modals",
@@ -2006,7 +3767,18 @@
            "have"
           ],
           "a": 0,
-          "e": "Умение."
+          "e": "Умение.",
+          "kz": {
+           "q": "I ___ speak three languages.",
+           "o": [
+            "can",
+            "must",
+            "should",
+            "have"
+           ],
+           "e": "Қабілет."
+          },
+          "kz_check": true
          },
          {
           "q": "You ___ see a doctor (совет).",
@@ -2017,7 +3789,18 @@
            "have"
           ],
           "a": 0,
-          "e": "Совет."
+          "e": "Совет.",
+          "kz": {
+           "q": "You ___ see a doctor (кеңес).",
+           "o": [
+            "should",
+            "can",
+            "may",
+            "have"
+           ],
+           "e": "Кеңес."
+          },
+          "kz_check": true
          },
          {
           "q": "You ___ smoke here! It's forbidden.",
@@ -2028,7 +3811,18 @@
            "can"
           ],
           "a": 0,
-          "e": "Запрет."
+          "e": "Запрет.",
+          "kz": {
+           "q": "You ___ smoke here! It's forbidden.",
+           "o": [
+            "mustn't",
+            "don't have to",
+            "shouldn't to",
+            "can"
+           ],
+           "e": "Тыйым."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -2041,7 +3835,18 @@
            "shouldn't to"
           ],
           "a": 0,
-          "e": "Нет необходимости."
+          "e": "Нет необходимости.",
+          "kz": {
+           "q": "Tomorrow is Sunday. I ___ get up early.",
+           "o": [
+            "don't have to",
+            "mustn't",
+            "can't",
+            "shouldn't to"
+           ],
+           "e": "Қажеттілік жоқ."
+          },
+          "kz_check": true
          },
          {
           "q": "___ I open the window? (вежливо)",
@@ -2052,7 +3857,18 @@
            "Have"
           ],
           "a": 0,
-          "e": "Вежливое разрешение."
+          "e": "Вежливое разрешение.",
+          "kz": {
+           "q": "___ I open the window? (сыпайы)",
+           "o": [
+            "May",
+            "Must",
+            "Should",
+            "Have"
+           ],
+           "e": "Сыпайы рұқсат."
+          },
+          "kz_check": true
          },
          {
           "q": "She ___ to wear a uniform at school.",
@@ -2063,7 +3879,18 @@
            "should"
           ],
           "a": 0,
-          "e": "Have to → has to."
+          "e": "Have to → has to.",
+          "kz": {
+           "q": "She ___ to wear a uniform at school.",
+           "o": [
+            "has",
+            "must",
+            "can",
+            "should"
+           ],
+           "e": "Have to → has to."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -2076,7 +3903,18 @@
            "playing"
           ],
           "a": 0,
-          "e": "После can — без to."
+          "e": "После can — без to.",
+          "kz": {
+           "q": "He can ___ the guitar.",
+           "o": [
+            "play",
+            "to play",
+            "plays",
+            "playing"
+           ],
+           "e": "can-нан кейін — to-сыз."
+          },
+          "kz_check": true
          },
          {
           "q": "Прошедшее время от can?",
@@ -2087,7 +3925,18 @@
            "cans"
           ],
           "a": 0,
-          "e": "Could — мог."
+          "e": "Could — мог.",
+          "kz": {
+           "q": "can етістігінің өткен шағы?",
+           "o": [
+            "could",
+            "can't",
+            "canned",
+            "cans"
+           ],
+           "e": "Could — істей алды."
+          },
+          "kz_check": true
          },
          {
           "q": "When I was five, I ___ read.",
@@ -2098,7 +3947,18 @@
            "shouldn't"
           ],
           "a": 0,
-          "e": "Не умел в прошлом."
+          "e": "Не умел в прошлом.",
+          "kz": {
+           "q": "When I was five, I ___ read.",
+           "o": [
+            "couldn't",
+            "can't",
+            "mustn't",
+            "shouldn't"
+           ],
+           "e": "Өткенде білмеген."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -2118,7 +3978,23 @@
            "needn't",
            "may not have"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«You ___ smoke here — it's forbidden.»",
+           "o": [
+            "mustn't",
+            "don't have to",
+            "needn't",
+            "may not have"
+           ],
+           "hints": [
+            "Тыйым.",
+            "don't have to = міндетті емес."
+           ],
+           "solution": "mustn't — тыйым салынған.",
+           "e": "mustn't — тыйым салынған.."
+          },
+          "kz_check": true
          },
          {
           "q": "«You ___ bring your passport — we only need your ID card.»",
@@ -2136,7 +4012,23 @@
            "can't",
            "shouldn't have"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«You ___ bring your passport — we only need your ID card.»",
+           "o": [
+            "don't have to",
+            "mustn't",
+            "can't",
+            "shouldn't have"
+           ],
+           "hints": [
+            "Қажеттілік жоқ, бірақ тыйым да жоқ.",
+            "mustn't-пен салыстыр."
+           ],
+           "solution": "don't have to — керек емес.",
+           "e": "don't have to — керек емес.."
+          },
+          "kz_check": true
          },
          {
           "q": "«When I was five, I ___ swim, but now I can.»",
@@ -2154,10 +4046,31 @@
            "mustn't",
            "needn't"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«When I was five, I ___ swim, but now I can.»",
+           "o": [
+            "couldn't",
+            "can't",
+            "mustn't",
+            "needn't"
+           ],
+           "hints": [
+            "Өткендегі қабілет.",
+            "can → could."
+           ],
+           "solution": "couldn't.",
+           "e": "couldn't.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Модаль етістіктер: can, must, have to, should, may",
+        "explain": "Can — білу, қабілет және рұқсат (I can swim). Must — күшті міндет немесе тыйым (mustn't): You must wear a seatbelt. Have to — жағдайға байланысты міндет (I have to get up early). Should — кеңес (You should see a doctor). May/might — мүмкіндік және сыпайы рұқсат. Модаль етістіктерден кейін (have to-дан басқа) — to-сыз етістік."
+       },
+       "kz_check": true
       },
       {
        "id": "e7-adverbs",
@@ -2175,7 +4088,18 @@
            "quick"
           ],
           "a": 0,
-          "e": "-ly."
+          "e": "-ly.",
+          "kz": {
+           "q": "quick сөзінен үстеу?",
+           "o": [
+            "quickly",
+            "quicky",
+            "quickely",
+            "quick"
+           ],
+           "e": "-ly."
+          },
+          "kz_check": true
          },
          {
           "q": "She speaks English very ___.",
@@ -2186,7 +4110,18 @@
            "goodly"
           ],
           "a": 0,
-          "e": "Good → well."
+          "e": "Good → well.",
+          "kz": {
+           "q": "She speaks English very ___.",
+           "o": [
+            "well",
+            "good",
+            "nice",
+            "goodly"
+           ],
+           "e": "Good → well."
+          },
+          "kz_check": true
          },
          {
           "q": "He ___ late for school.",
@@ -2197,7 +4132,18 @@
            "is not never"
           ],
           "a": 0,
-          "e": "После to be."
+          "e": "После to be.",
+          "kz": {
+           "q": "He ___ late for school.",
+           "o": [
+            "is never",
+            "never is",
+            "never",
+            "is not never"
+           ],
+           "e": "to be-ден кейін."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -2210,7 +4156,18 @@
            "usually am"
           ],
           "a": 0,
-          "e": "Перед смысловым глаголом."
+          "e": "Перед смысловым глаголом.",
+          "kz": {
+           "q": "I ___ have breakfast at 8.",
+           "o": [
+            "usually",
+            "usual",
+            "am usually",
+            "usually am"
+           ],
+           "e": "Негізгі етістіктің алдында."
+          },
+          "kz_check": true
          },
          {
           "q": "Наречие от happy?",
@@ -2221,7 +4178,18 @@
            "happy"
           ],
           "a": 0,
-          "e": "y → ily."
+          "e": "y → ily.",
+          "kz": {
+           "q": "happy сөзінен үстеу?",
+           "o": [
+            "happily",
+            "happyly",
+            "happly",
+            "happy"
+           ],
+           "e": "y → ily."
+          },
+          "kz_check": true
          },
          {
           "q": "He runs very ___.",
@@ -2232,7 +4200,18 @@
            "faster than"
           ],
           "a": 0,
-          "e": "Fast — неизменяемое."
+          "e": "Fast — неизменяемое.",
+          "kz": {
+           "q": "He runs very ___.",
+           "o": [
+            "fast",
+            "fastly",
+            "fastily",
+            "faster than"
+           ],
+           "e": "Fast — өзгермейді."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -2245,7 +4224,18 @@
            "hardily"
           ],
           "a": 0,
-          "e": "Hardly означает «едва»."
+          "e": "Hardly означает «едва».",
+          "kz": {
+           "q": "She works ___. She is always busy.",
+           "o": [
+            "hard",
+            "hardly",
+            "hardy",
+            "hardily"
+           ],
+           "e": "Hardly «әрең» дегенді білдіреді."
+          },
+          "kz_check": true
          },
          {
           "q": "Choose the correct word order:",
@@ -2256,7 +4246,18 @@
            "I in the park met my friend yesterday."
           ],
           "a": 0,
-          "e": "Место — затем время."
+          "e": "Место — затем время.",
+          "kz": {
+           "q": "Дұрыс сөз тәртібін таңдаңыз:",
+           "o": [
+            "I met my friend in the park yesterday.",
+            "I met yesterday my friend in the park.",
+            "Yesterday in the park I my friend met.",
+            "I in the park met my friend yesterday."
+           ],
+           "e": "Мекен — содан кейін мезгіл."
+          },
+          "kz_check": true
          },
          {
           "q": "Наречие от careful?",
@@ -2267,7 +4268,18 @@
            "carefulle"
           ],
           "a": 0,
-          "e": "-ful + ly."
+          "e": "-ful + ly.",
+          "kz": {
+           "q": "careful сөзінен үстеу?",
+           "o": [
+            "carefully",
+            "carefuly",
+            "carefull",
+            "carefulle"
+           ],
+           "e": "-ful + ly."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -2281,7 +4293,17 @@
           "e": "well.",
           "source": "style",
           "check": true,
-          "answer": "well"
+          "answer": "well",
+          "kz": {
+           "q": "«good» сөзінен үстеу жасаңыз.",
+           "hints": [
+            "Ерекшелік.",
+            "goodly емес."
+           ],
+           "solution": "well.",
+           "e": "well.."
+          },
+          "kz_check": true
          },
          {
           "q": "«He works very ___.» (усердно)",
@@ -2299,7 +4321,23 @@
            "hardy",
            "harden"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«He works very ___.» (ынтамен, қатты)",
+           "o": [
+            "hard",
+            "hardly",
+            "hardy",
+            "harden"
+           ],
+           "hints": [
+            "hardly = әрең, дерлік емес.",
+            "hard — сын есім де, үстеу де."
+           ],
+           "solution": "hard; hardly «дерлік емес» дегенді білдіреді.",
+           "e": "hard; hardly «дерлік емес» дегенді білдіреді.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите правильный порядок слов:",
@@ -2317,10 +4355,31 @@
            "Always she gets up early.",
            "She gets up always early."
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Дұрыс сөз тәртібін таңдаңыз:",
+           "o": [
+            "She always gets up early.",
+            "She gets always up early.",
+            "Always she gets up early.",
+            "She gets up always early."
+           ],
+           "hints": [
+            "Жиілік үстеуі — негізгі етістіктің алдында.",
+            "to be-ден кейін — етістіктен кейін."
+           ],
+           "solution": "She always gets up early.",
+           "e": "She always gets up early.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Үстеулер. Сөйлемдегі сөз тәртібі",
+        "explain": "Сын-қимыл үстеулері көбінесе -ly арқылы жасалады: quick → quickly, careful → carefully; ерекшеліктер: good → well, fast → fast, hard → hard. Жиілік үстеулерін (always, usually, often, sometimes, never) негізгі етістіктің алдына, бірақ to be-ден кейін қояды: She is always late. Сөз тәртібі: бастауыш — баяндауыш — толықтауыш — мекен пысықтауыш — мезгіл пысықтауыш."
+       },
+       "kz_check": true
       },
       {
        "id": "e7-vocab",
@@ -2338,7 +4397,18 @@
            "journey"
           ],
           "a": 0,
-          "e": "Luggage — неисчисляемое."
+          "e": "Luggage — неисчисляемое.",
+          "kz": {
+           "q": "«Жүк, багаж» қалай айтылады?",
+           "o": [
+            "luggage",
+            "ticket",
+            "passport",
+            "journey"
+           ],
+           "e": "Luggage — саналмайды."
+          },
+          "kz_check": true
          },
          {
           "q": "The capital of Kazakhstan is ___.",
@@ -2349,7 +4419,18 @@
            "Aktau"
           ],
           "a": 0,
-          "e": "Столица с 1997 года."
+          "e": "Столица с 1997 года.",
+          "kz": {
+           "q": "The capital of Kazakhstan is ___.",
+           "o": [
+            "Astana",
+            "Almaty",
+            "Shymkent",
+            "Aktau"
+           ],
+           "e": "1997 жылдан бастап астана."
+          },
+          "kz_check": true
          },
          {
           "q": "Where can you see the Baiterek tower?",
@@ -2360,7 +4441,18 @@
            "in Taraz"
           ],
           "a": 0,
-          "e": "Символ столицы."
+          "e": "Символ столицы.",
+          "kz": {
+           "q": "Where can you see the Baiterek tower?",
+           "o": [
+            "in Astana",
+            "in Almaty",
+            "in Turkistan",
+            "in Taraz"
+           ],
+           "e": "Астананың символы."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -2373,7 +4465,18 @@
            "Atyrau"
           ],
           "a": 0,
-          "e": "Объект ЮНЕСКО."
+          "e": "Объект ЮНЕСКО.",
+          "kz": {
+           "q": "The mausoleum of Khoja Ahmed Yasawi is in ___.",
+           "o": [
+            "Turkistan",
+            "Astana",
+            "Pavlodar",
+            "Atyrau"
+           ],
+           "e": "ЮНЕСКО нысаны."
+          },
+          "kz_check": true
          },
          {
           "q": "«Достопримечательности» — это…",
@@ -2384,7 +4487,18 @@
            "sides"
           ],
           "a": 0,
-          "e": "Go sightseeing — осматривать."
+          "e": "Go sightseeing — осматривать.",
+          "kz": {
+           "q": "«Көрікті жерлер» — бұл…",
+           "o": [
+            "sights",
+            "sightseers",
+            "views only",
+            "sides"
+           ],
+           "e": "Go sightseeing — аралап көру."
+          },
+          "kz_check": true
          },
          {
           "q": "Which word means «прибытие»?",
@@ -2395,7 +4509,18 @@
            "boarding"
           ],
           "a": 0,
-          "e": "Arrive → arrival."
+          "e": "Arrive → arrival.",
+          "kz": {
+           "q": "Қай сөз «келу» дегенді білдіреді?",
+           "o": [
+            "arrival",
+            "departure",
+            "delay",
+            "boarding"
+           ],
+           "e": "Arrive → arrival."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -2408,7 +4533,18 @@
            "the Nile"
           ],
           "a": 0,
-          "e": "Его называют младшим братом Гранд-Каньона."
+          "e": "Его называют младшим братом Гранд-Каньона.",
+          "kz": {
+           "q": "Charyn Canyon is often compared with ___.",
+           "o": [
+            "the Grand Canyon",
+            "the Sahara",
+            "the Alps",
+            "the Nile"
+           ],
+           "e": "Оны Гранд-Каньонның інісі деп атайды."
+          },
+          "kz_check": true
          },
          {
           "q": "Medeu is famous for its ___.",
@@ -2419,7 +4555,18 @@
            "oil fields"
           ],
           "a": 0,
-          "e": "Высокогорный каток."
+          "e": "Высокогорный каток.",
+          "kz": {
+           "q": "Medeu is famous for its ___.",
+           "o": [
+            "high-mountain skating rink",
+            "beach",
+            "desert",
+            "oil fields"
+           ],
+           "e": "Биік таулы мұз айдыны."
+          },
+          "kz_check": true
          },
          {
           "q": "Which is NOT a means of transport?",
@@ -2430,7 +4577,18 @@
            "ferry"
           ],
           "a": 0,
-          "e": "Luggage — багаж."
+          "e": "Luggage — багаж.",
+          "kz": {
+           "q": "Which is NOT a means of transport?",
+           "o": [
+            "luggage",
+            "train",
+            "plane",
+            "ferry"
+           ],
+           "e": "Luggage — жүк."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -2450,7 +4608,23 @@
            "speak",
            "talk"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «Could you ___ me the way to the station?»",
+           "o": [
+            "tell",
+            "say",
+            "speak",
+            "talk"
+           ],
+           "hints": [
+            "tell somebody something.",
+            "say something (to somebody)."
+           ],
+           "solution": "tell me the way.",
+           "e": "tell me the way.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите: «I'm looking ___ to the holidays.»",
@@ -2468,7 +4642,23 @@
            "after",
            "up"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Таңдаңыз: «I'm looking ___ to the holidays.»",
+           "o": [
+            "forward",
+            "for",
+            "after",
+            "up"
+           ],
+           "hints": [
+            "Асыға күту.",
+            "look forward to."
+           ],
+           "solution": "look forward to.",
+           "e": "look forward to.."
+          },
+          "kz_check": true
          },
          {
           "q": "Выберите синоним «enormous»:",
@@ -2486,10 +4676,31 @@
            "narrow",
            "heavy"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«enormous» сөзінің синонимін таңдаңыз:",
+           "o": [
+            "huge",
+            "tiny",
+            "narrow",
+            "heavy"
+           ],
+           "hints": [
+            "Өте үлкен.",
+            "Қарама-қарсысы — tiny."
+           ],
+           "solution": "huge.",
+           "e": "huge.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Лексика: саяхат, Қазақстан, көрікті жерлер",
+        "explain": "Саяхат: journey, trip, luggage, ticket, passport, departure, arrival, sightseeing, souvenir. Қазақстан: capital (Astana), steppe, mountains, lake Balkhash, the Caspian Sea, Baiterek, Medeu, Charyn Canyon, Turkistan (Қожа Ахмет Ясауи кесенесі)."
+       },
+       "kz_check": true
       }
      ]
     }
@@ -2517,7 +4728,18 @@
            "have"
           ],
           "a": 0,
-          "e": "Момент в прошлом."
+          "e": "Момент в прошлом.",
+          "kz": {
+           "q": "At 7 pm yesterday I ___ dinner.",
+           "o": [
+            "was having",
+            "had",
+            "am having",
+            "have"
+           ],
+           "e": "Өткендегі сәт."
+          },
+          "kz_check": true
          },
          {
           "q": "They ___ football when it started to rain.",
@@ -2528,7 +4750,18 @@
            "are playing"
           ],
           "a": 0,
-          "e": "They — were."
+          "e": "They — were.",
+          "kz": {
+           "q": "They ___ football when it started to rain.",
+           "o": [
+            "were playing",
+            "was playing",
+            "played",
+            "are playing"
+           ],
+           "e": "They — were."
+          },
+          "kz_check": true
          },
          {
           "q": "What ___ you doing at 10 o'clock last night?",
@@ -2539,7 +4772,18 @@
            "are"
           ],
           "a": 0,
-          "e": "You — were."
+          "e": "You — were.",
+          "kz": {
+           "q": "What ___ you doing at 10 o'clock last night?",
+           "o": [
+            "were",
+            "was",
+            "did",
+            "are"
+           ],
+           "e": "You — were."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -2552,7 +4796,18 @@
            "have met"
           ],
           "a": 0,
-          "e": "Короткое действие — Past Simple."
+          "e": "Короткое действие — Past Simple.",
+          "kz": {
+           "q": "I was walking home when I ___ an old friend.",
+           "o": [
+            "met",
+            "was meeting",
+            "meet",
+            "have met"
+           ],
+           "e": "Қысқа әрекет — Past Simple."
+          },
+          "kz_check": true
          },
          {
           "q": "While she ___, he was cooking.",
@@ -2563,7 +4818,18 @@
            "is cleaning"
           ],
           "a": 0,
-          "e": "Два параллельных длительных действия."
+          "e": "Два параллельных длительных действия.",
+          "kz": {
+           "q": "While she ___, he was cooking.",
+           "o": [
+            "was cleaning",
+            "cleaned",
+            "cleans",
+            "is cleaning"
+           ],
+           "e": "Қатар жүрген екі созылыңқы әрекет."
+          },
+          "kz_check": true
          },
          {
           "q": "The sun ___ and the birds were singing.",
@@ -2574,7 +4840,18 @@
            "were shining"
           ],
           "a": 0,
-          "e": "Описание фона."
+          "e": "Описание фона.",
+          "kz": {
+           "q": "The sun ___ and the birds were singing.",
+           "o": [
+            "was shining",
+            "shone was",
+            "shines",
+            "were shining"
+           ],
+           "e": "Фонды сипаттау."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -2587,7 +4864,18 @@
            "have talked"
           ],
           "a": 0,
-          "e": "Действие уже шло."
+          "e": "Действие уже шло.",
+          "kz": {
+           "q": "When the teacher came in, the students ___.",
+           "o": [
+            "were talking",
+            "talked",
+            "talk",
+            "have talked"
+           ],
+           "e": "Әрекет жүріп жатқан."
+          },
+          "kz_check": true
          },
          {
           "q": "When the teacher came in, the students ___ (встали после).",
@@ -2598,7 +4886,18 @@
            "had stood"
           ],
           "a": 0,
-          "e": "Последовательность — Past Simple."
+          "e": "Последовательность — Past Simple.",
+          "kz": {
+           "q": "When the teacher came in, the students ___ (кейін тұрды).",
+           "o": [
+            "stood up",
+            "were standing up",
+            "stand up",
+            "had stood"
+           ],
+           "e": "Реттілік — Past Simple."
+          },
+          "kz_check": true
          },
          {
           "q": "I ___ (not / sleep) when you called.",
@@ -2609,7 +4908,18 @@
            "not slept"
           ],
           "a": 0,
-          "e": "I — wasn't."
+          "e": "I — wasn't.",
+          "kz": {
+           "q": "I ___ (not / sleep) when you called.",
+           "o": [
+            "wasn't sleeping",
+            "didn't sleep",
+            "weren't sleeping",
+            "not slept"
+           ],
+           "e": "I — wasn't."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -2629,7 +4939,23 @@
            "am cooking",
            "have cooked"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«While I ___ dinner, the lights went out.»",
+           "o": [
+            "was cooking",
+            "cooked",
+            "am cooking",
+            "have cooked"
+           ],
+           "hints": [
+            "Қысқа әрекетпен бөлінген созылыңқы әрекет.",
+            "While + Past Continuous."
+           ],
+           "solution": "was cooking.",
+           "e": "was cooking.."
+          },
+          "kz_check": true
          },
          {
           "q": "«At 8 pm yesterday we ___ a film.»",
@@ -2647,7 +4973,23 @@
            "have watched",
            "watch"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«At 8 pm yesterday we ___ a film.»",
+           "o": [
+            "were watching",
+            "watched",
+            "have watched",
+            "watch"
+           ],
+           "hints": [
+            "Өткен сәттегі жүріп жатқан әрекет.",
+            "Past Continuous."
+           ],
+           "solution": "were watching.",
+           "e": "were watching.."
+          },
+          "kz_check": true
          },
          {
           "q": "Какое предложение верно?",
@@ -2665,10 +5007,32 @@
            "When he arrived, we had having dinner.",
            "When he arrives, we were having dinner."
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Қай сөйлем дұрыс?",
+           "o": [
+            "When he arrived, we were having dinner.",
+            "When he was arriving, we had dinner.",
+            "When he arrived, we had having dinner.",
+            "When he arrives, we were having dinner."
+           ],
+           "hints": [
+            "Қысқа әрекет — Past Simple, фон — Past Continuous.",
+            "Шақтардың сәйкестігі."
+           ],
+           "solution": "When he arrived (қысқа), we were having dinner (фон).",
+           "e": "When he arrived (қысқа), we were having dinner (фон).."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Past Continuous және Past Simple",
+        "explain": "Past Continuous (was/were + V-ing) өткендегі белгілі бір сәтте созылып жатқан әрекетті сипаттайды: At 8 pm I was watching TV. Көбінесе Past Simple-мен бірге келеді: созылыңқы әрекетті қысқа әрекет бөледі — I was reading when the phone rang. While — «… кезде, … барысында» (созылыңқы әрекетпен).",
+        "formula": "was/were + V-ing"
+       },
+       "kz_check": true
       },
       {
        "id": "e8-perfect-vs-past",
@@ -2686,7 +5050,18 @@
            "am"
           ],
           "a": 0,
-          "e": "Опыт."
+          "e": "Опыт.",
+          "kz": {
+           "q": "I ___ to Turkey twice.",
+           "o": [
+            "have been",
+            "was been",
+            "went twice ago",
+            "am"
+           ],
+           "e": "Тәжірибе."
+          },
+          "kz_check": true
          },
          {
           "q": "I ___ to Turkey in 2022.",
@@ -2697,7 +5072,18 @@
            "go"
           ],
           "a": 0,
-          "e": "Конкретный год."
+          "e": "Конкретный год.",
+          "kz": {
+           "q": "I ___ to Turkey in 2022.",
+           "o": [
+            "went",
+            "have gone",
+            "have been",
+            "go"
+           ],
+           "e": "Нақты жыл."
+          },
+          "kz_check": true
          },
          {
           "q": "When ___ you ___ your phone?",
@@ -2708,7 +5094,18 @@
            "are / buy"
           ],
           "a": 0,
-          "e": "When — Past Simple."
+          "e": "When — Past Simple.",
+          "kz": {
+           "q": "When ___ you ___ your phone?",
+           "o": [
+            "did / buy",
+            "have / bought",
+            "do / bought",
+            "are / buy"
+           ],
+           "e": "When — Past Simple."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -2721,7 +5118,18 @@
            "is losing"
           ],
           "a": 0,
-          "e": "Результат в настоящем."
+          "e": "Результат в настоящем.",
+          "kz": {
+           "q": "She ___ (lose) her keys. She can't open the door.",
+           "o": [
+            "has lost",
+            "lost",
+            "loses",
+            "is losing"
+           ],
+           "e": "Қазіргі нәтиже."
+          },
+          "kz_check": true
          },
          {
           "q": "He ___ here for five years and still lives here.",
@@ -2732,7 +5140,18 @@
            "was living"
           ],
           "a": 0,
-          "e": "До сих пор."
+          "e": "До сих пор.",
+          "kz": {
+           "q": "He ___ here for five years and still lives here.",
+           "o": [
+            "has lived",
+            "lived",
+            "lives",
+            "was living"
+           ],
+           "e": "Әлі күнге дейін."
+          },
+          "kz_check": true
          },
          {
           "q": "He ___ there for five years, then moved to Astana.",
@@ -2743,7 +5162,18 @@
            "has been living"
           ],
           "a": 0,
-          "e": "Закончилось в прошлом."
+          "e": "Закончилось в прошлом.",
+          "kz": {
+           "q": "He ___ there for five years, then moved to Astana.",
+           "o": [
+            "lived",
+            "has lived",
+            "lives",
+            "has been living"
+           ],
+           "e": "Өткенде аяқталды."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -2756,7 +5186,18 @@
            "was seen"
           ],
           "a": 0,
-          "e": "Конкретное время — Past Simple."
+          "e": "Конкретное время — Past Simple.",
+          "kz": {
+           "q": "Have you seen the new film? — Yes, I ___ it last weekend.",
+           "o": [
+            "saw",
+            "have seen",
+            "see",
+            "was seen"
+           ],
+           "e": "Нақты уақыт — Past Simple."
+          },
+          "kz_check": true
          },
          {
           "q": "I ___ him since we were kids.",
@@ -2767,7 +5208,18 @@
            "am knowing"
           ],
           "a": 0,
-          "e": "Since + Present Perfect."
+          "e": "Since + Present Perfect.",
+          "kz": {
+           "q": "I ___ him since we were kids.",
+           "o": [
+            "have known",
+            "knew",
+            "know",
+            "am knowing"
+           ],
+           "e": "Since + Present Perfect."
+          },
+          "kz_check": true
          },
          {
           "q": "Shakespeare ___ many plays.",
@@ -2778,7 +5230,18 @@
            "is writing"
           ],
           "a": 0,
-          "e": "Автора уже нет — завершённый период."
+          "e": "Автора уже нет — завершённый период.",
+          "kz": {
+           "q": "Shakespeare ___ many plays.",
+           "o": [
+            "wrote",
+            "has written",
+            "writes",
+            "is writing"
+           ],
+           "e": "Автор жоқ — аяқталған кезең."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -2798,7 +5261,23 @@
            "was losing",
            "had lost"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«I ___ my keys. I can't open the door.»",
+           "o": [
+            "have lost",
+            "lost",
+            "was losing",
+            "had lost"
+           ],
+           "hints": [
+            "Қазіргі нәтиже.",
+            "Present Perfect."
+           ],
+           "solution": "have lost.",
+           "e": "have lost.."
+          },
+          "kz_check": true
          },
          {
           "q": "«Shakespeare ___ many plays.»",
@@ -2816,7 +5295,23 @@
            "has been writing",
            "writes"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«Shakespeare ___ many plays.»",
+           "o": [
+            "wrote",
+            "has written",
+            "has been writing",
+            "writes"
+           ],
+           "hints": [
+            "Автор қайтыс болған.",
+            "Аяқталған кезең."
+           ],
+           "solution": "wrote.",
+           "e": "wrote.."
+          },
+          "kz_check": true
          },
          {
           "q": "«This is the first time I ___ sushi.»",
@@ -2834,10 +5329,31 @@
            "eat",
            "am eating"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«This is the first time I ___ sushi.»",
+           "o": [
+            "have eaten",
+            "ate",
+            "eat",
+            "am eating"
+           ],
+           "hints": [
+            "This is the first time…",
+            "Present Perfect бар тұрақты құрылым."
+           ],
+           "solution": "have eaten.",
+           "e": "have eaten.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Present Perfect және Past Simple",
+        "explain": "Present Perfect — уақытты көрсетпей нәтиже немесе тәжірибе, сондай-ақ өткенде басталып, қазір жалғасып жатқан әрекет (for, since). Past Simple — өткеннің нақты сәтінде аяқталған әрекет (yesterday, last year, in 2015, ago, when?). «When…?» сұрағы әрқашан Past Simple-ді талап етеді."
+       },
+       "kz_check": true
       },
       {
        "id": "e8-conditionals",
@@ -2856,7 +5372,18 @@
            "stayed"
           ],
           "a": 0,
-          "e": "First Conditional."
+          "e": "First Conditional.",
+          "kz": {
+           "q": "If it rains, we ___ at home.",
+           "o": [
+            "will stay",
+            "stay will",
+            "would stay",
+            "stayed"
+           ],
+           "e": "First Conditional."
+          },
+          "kz_check": true
          },
          {
           "q": "If you heat water to 100 °C, it ___.",
@@ -2867,7 +5394,18 @@
            "boiled"
           ],
           "a": 0,
-          "e": "Zero Conditional — факт."
+          "e": "Zero Conditional — факт.",
+          "kz": {
+           "q": "If you heat water to 100 °C, it ___.",
+           "o": [
+            "boils",
+            "will boiling",
+            "would boil",
+            "boiled"
+           ],
+           "e": "Zero Conditional — факт."
+          },
+          "kz_check": true
          },
          {
           "q": "If I ___ a bird, I would fly.",
@@ -2878,7 +5416,18 @@
            "be"
           ],
           "a": 0,
-          "e": "Second Conditional."
+          "e": "Second Conditional.",
+          "kz": {
+           "q": "If I ___ a bird, I would fly.",
+           "o": [
+            "were",
+            "am",
+            "will be",
+            "be"
+           ],
+           "e": "Second Conditional."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -2891,7 +5440,18 @@
            "would study"
           ],
           "a": 0,
-          "e": "После if — Present."
+          "e": "После if — Present.",
+          "kz": {
+           "q": "If she ___ hard, she will pass the exam.",
+           "o": [
+            "studies",
+            "will study",
+            "studied",
+            "would study"
+           ],
+           "e": "if-тен кейін — Present."
+          },
+          "kz_check": true
          },
          {
           "q": "If I had a million, I ___ a house.",
@@ -2902,7 +5462,18 @@
            "bought"
           ],
           "a": 0,
-          "e": "Second Conditional."
+          "e": "Second Conditional.",
+          "kz": {
+           "q": "If I had a million, I ___ a house.",
+           "o": [
+            "would buy",
+            "will buy",
+            "buy",
+            "bought"
+           ],
+           "e": "Second Conditional."
+          },
+          "kz_check": true
          },
          {
           "q": "What would you do if you ___ a lion?",
@@ -2913,7 +5484,18 @@
            "seen"
           ],
           "a": 0,
-          "e": "Нереальная ситуация."
+          "e": "Нереальная ситуация.",
+          "kz": {
+           "q": "What would you do if you ___ a lion?",
+           "o": [
+            "saw",
+            "see",
+            "will see",
+            "seen"
+           ],
+           "e": "Шындыққа жатпайтын жағдай."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -2926,7 +5508,18 @@
            "missed"
           ],
           "a": 0,
-          "e": "Unless = if not."
+          "e": "Unless = if not.",
+          "kz": {
+           "q": "Unless you hurry, you ___ the bus.",
+           "o": [
+            "will miss",
+            "miss",
+            "would miss",
+            "missed"
+           ],
+           "e": "Unless = if not."
+          },
+          "kz_check": true
          },
          {
           "q": "If I ___ you, I would apologise.",
@@ -2937,7 +5530,18 @@
            "will be"
           ],
           "a": 0,
-          "e": "Совет: If I were you."
+          "e": "Совет: If I were you.",
+          "kz": {
+           "q": "If I ___ you, I would apologise.",
+           "o": [
+            "were",
+            "am",
+            "was being",
+            "will be"
+           ],
+           "e": "Кеңес: If I were you."
+          },
+          "kz_check": true
          },
          {
           "q": "We'll go to the park if the weather ___ nice.",
@@ -2948,7 +5552,18 @@
            "was"
           ],
           "a": 0,
-          "e": "Придаточное — Present."
+          "e": "Придаточное — Present.",
+          "kz": {
+           "q": "We'll go to the park if the weather ___ nice.",
+           "o": [
+            "is",
+            "will be",
+            "would be",
+            "was"
+           ],
+           "e": "Бағыныңқы — Present."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -2968,7 +5583,23 @@
            "will be",
            "had"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«If I ___ you, I would apologise.»",
+           "o": [
+            "were",
+            "am",
+            "will be",
+            "had"
+           ],
+           "hints": [
+            "Кеңес.",
+            "If I were you."
+           ],
+           "solution": "were.",
+           "e": "were.."
+          },
+          "kz_check": true
          },
          {
           "q": "«Unless you ___, you will miss the bus.»",
@@ -2986,7 +5617,23 @@
            "will hurry",
            "hurried"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«Unless you ___, you will miss the bus.»",
+           "o": [
+            "hurry",
+            "don't hurry",
+            "will hurry",
+            "hurried"
+           ],
+           "hints": [
+            "unless = if not.",
+            "Қос болымсыз керек емес."
+           ],
+           "solution": "Unless you hurry = If you don't hurry.",
+           "e": "Unless you hurry = If you don't hurry.."
+          },
+          "kz_check": true
          },
          {
           "q": "«If water reaches 100 °C, it ___.»",
@@ -3004,10 +5651,32 @@
            "would boil",
            "boiled"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«If water reaches 100 °C, it ___.»",
+           "o": [
+            "boils",
+            "will be boil",
+            "would boil",
+            "boiled"
+           ],
+           "hints": [
+            "Ғылыми факт.",
+            "Zero Conditional."
+           ],
+           "solution": "boils.",
+           "e": "boils.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Шартты сөйлемдер: Zero, First, Second Conditional",
+        "explain": "Zero Conditional — жалпы ақиқаттар: If you heat ice, it melts. First Conditional — нақты келешек: If it rains, we will stay at home (if бөлігінде — will емес, Present Simple). Second Conditional — қазіргі/келешектегі шындыққа жатпайтын немесе екіталай жағдай: If I were rich, I would travel the world (if-тен кейін — Past Simple, барлық жақтар үшін were).",
+        "formula": "0: If + Present, Present;  1: If + Present, will + V;  2: If + Past, would + V"
+       },
+       "kz_check": true
       },
       {
        "id": "e8-passive",
@@ -3026,7 +5695,18 @@
            "spoken"
           ],
           "a": 0,
-          "e": "Present Passive."
+          "e": "Present Passive.",
+          "kz": {
+           "q": "English ___ all over the world.",
+           "o": [
+            "is spoken",
+            "speaks",
+            "is speak",
+            "spoken"
+           ],
+           "e": "Present Passive."
+          },
+          "kz_check": true
          },
          {
           "q": "The letter ___ yesterday.",
@@ -3037,7 +5717,18 @@
            "was send"
           ],
           "a": 0,
-          "e": "Past Passive."
+          "e": "Past Passive.",
+          "kz": {
+           "q": "The letter ___ yesterday.",
+           "o": [
+            "was sent",
+            "sent",
+            "is sent",
+            "was send"
+           ],
+           "e": "Past Passive."
+          },
+          "kz_check": true
          },
          {
           "q": "This house ___ in 1990.",
@@ -3048,7 +5739,18 @@
            "was build"
           ],
           "a": 0,
-          "e": "Past Passive."
+          "e": "Past Passive.",
+          "kz": {
+           "q": "This house ___ in 1990.",
+           "o": [
+            "was built",
+            "built",
+            "is built",
+            "was build"
+           ],
+           "e": "Past Passive."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -3061,7 +5763,18 @@
            "are wrote"
           ],
           "a": 0,
-          "e": "Poems — множественное."
+          "e": "Poems — множественное.",
+          "kz": {
+           "q": "The poems ___ by Abai Kunanbayuly.",
+           "o": [
+            "were written",
+            "was written",
+            "wrote",
+            "are wrote"
+           ],
+           "e": "Poems — көпше."
+          },
+          "kz_check": true
          },
          {
           "q": "Cars ___ in this factory.",
@@ -3072,7 +5785,18 @@
            "are make"
           ],
           "a": 0,
-          "e": "Present Passive, мн. ч."
+          "e": "Present Passive, мн. ч.",
+          "kz": {
+           "q": "Cars ___ in this factory.",
+           "o": [
+            "are made",
+            "is made",
+            "make",
+            "are make"
+           ],
+           "e": "Present Passive, көпше."
+          },
+          "kz_check": true
          },
          {
           "q": "Каким предлогом вводится исполнитель действия?",
@@ -3083,7 +5807,18 @@
            "of"
           ],
           "a": 0,
-          "e": "The film was directed by…"
+          "e": "The film was directed by…",
+          "kz": {
+           "q": "Әрекет орындаушысы қай предлогпен енгізіледі?",
+           "o": [
+            "by",
+            "with",
+            "from",
+            "of"
+           ],
+           "e": "The film was directed by…"
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -3096,7 +5831,18 @@
            "The rooms were clean every day."
           ],
           "a": 0,
-          "e": "Are + V3."
+          "e": "Are + V3.",
+          "kz": {
+           "q": "Ырықсыз етіске айналдырыңыз: «They clean the rooms every day.»",
+           "o": [
+            "The rooms are cleaned every day.",
+            "The rooms is cleaned every day.",
+            "The rooms cleaned every day.",
+            "The rooms were clean every day."
+           ],
+           "e": "Are + V3."
+          },
+          "kz_check": true
          },
          {
           "q": "Where ___ the Olympic Games ___ in 2024?",
@@ -3107,7 +5853,18 @@
            "are / hold"
           ],
           "a": 0,
-          "e": "Games — множественное число, прошлое."
+          "e": "Games — множественное число, прошлое.",
+          "kz": {
+           "q": "Where ___ the Olympic Games ___ in 2024?",
+           "o": [
+            "were / held",
+            "was / held",
+            "did / held",
+            "are / hold"
+           ],
+           "e": "Games — көпше, өткен шақ."
+          },
+          "kz_check": true
          },
          {
           "q": "The windows ___ (not / wash) last week.",
@@ -3118,7 +5875,18 @@
            "not washed"
           ],
           "a": 0,
-          "e": "Windows — were."
+          "e": "Windows — were.",
+          "kz": {
+           "q": "The windows ___ (not / wash) last week.",
+           "o": [
+            "weren't washed",
+            "wasn't washed",
+            "didn't wash",
+            "not washed"
+           ],
+           "e": "Windows — were."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -3135,7 +5903,17 @@
           "answer": "is spoken",
           "accept": [
            "'s spoken"
-          ]
+          ],
+          "kz": {
+           "q": "Етістік түрін жазыңыз: «English ___ (speak) all over the world.»",
+           "hints": [
+            "Present Simple-дегі ырықсыз етіс.",
+            "be + V3."
+           ],
+           "solution": "is spoken.",
+           "e": "is spoken.."
+          },
+          "kz_check": true
          },
          {
           "q": "Преобразуйте в пассив: «Someone stole my bike.»",
@@ -3153,7 +5931,23 @@
            "My bike stole.",
            "My bike has stealing."
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "Ырықсыз етіске айналдырыңыз: «Someone stole my bike.»",
+           "o": [
+            "My bike was stolen.",
+            "My bike is stolen by someone.",
+            "My bike stole.",
+            "My bike has stealing."
+           ],
+           "hints": [
+            "Орындаушы белгісіз — by someone түсіріледі.",
+            "Past Simple Passive."
+           ],
+           "solution": "My bike was stolen.",
+           "e": "My bike was stolen.."
+          },
+          "kz_check": true
          },
          {
           "q": "«The bridge ___ next year.»",
@@ -3171,10 +5965,32 @@
            "is building",
            "builds"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«The bridge ___ next year.»",
+           "o": [
+            "will be built",
+            "will build",
+            "is building",
+            "builds"
+           ],
+           "hints": [
+            "Келешек, ырықсыз етіс.",
+            "will be + V3."
+           ],
+           "solution": "will be built.",
+           "e": "will be built.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Ырықсыз етіс (Passive Voice): Present және Past Simple",
+        "explain": "Ырықсыз етісті орындаушыдан гөрі әрекет немесе объект маңызды болғанда қолданады: The bridge was built in 1960. Жасалуы: be + етістіктің 3-түрі. Present Simple Passive: is/are + V3 (English is spoken here). Past Simple Passive: was/were + V3. Орындаушыны by предлогымен енгізеді: The book was written by Abai.",
+        "formula": "am/is/are + V3;  was/were + V3;  … by …"
+       },
+       "kz_check": true
       },
       {
        "id": "e8-gerund",
@@ -3192,7 +6008,18 @@
            "reads"
           ],
           "a": 0,
-          "e": "Enjoy + -ing."
+          "e": "Enjoy + -ing.",
+          "kz": {
+           "q": "I enjoy ___ books.",
+           "o": [
+            "reading",
+            "to read",
+            "read",
+            "reads"
+           ],
+           "e": "Enjoy + -ing."
+          },
+          "kz_check": true
          },
          {
           "q": "She wants ___ a doctor.",
@@ -3203,7 +6030,18 @@
            "becomes"
           ],
           "a": 0,
-          "e": "Want + to."
+          "e": "Want + to.",
+          "kz": {
+           "q": "She wants ___ a doctor.",
+           "o": [
+            "to become",
+            "becoming",
+            "become",
+            "becomes"
+           ],
+           "e": "Want + to."
+          },
+          "kz_check": true
          },
          {
           "q": "He is interested in ___ photos.",
@@ -3214,7 +6052,18 @@
            "takes"
           ],
           "a": 0,
-          "e": "После предлога — -ing."
+          "e": "После предлога — -ing.",
+          "kz": {
+           "q": "He is interested in ___ photos.",
+           "o": [
+            "taking",
+            "to take",
+            "take",
+            "takes"
+           ],
+           "e": "Предлогтан кейін — -ing."
+          },
+          "kz_check": true
          }
         ],
         "medium": [
@@ -3227,7 +6076,18 @@
            "went"
           ],
           "a": 0,
-          "e": "Decide + to."
+          "e": "Decide + to.",
+          "kz": {
+           "q": "We decided ___ to the cinema.",
+           "o": [
+            "to go",
+            "going",
+            "go",
+            "went"
+           ],
+           "e": "Decide + to."
+          },
+          "kz_check": true
          },
          {
           "q": "Have you finished ___ your essay?",
@@ -3238,7 +6098,18 @@
            "wrote"
           ],
           "a": 0,
-          "e": "Finish + -ing."
+          "e": "Finish + -ing.",
+          "kz": {
+           "q": "Have you finished ___ your essay?",
+           "o": [
+            "writing",
+            "to write",
+            "write",
+            "wrote"
+           ],
+           "e": "Finish + -ing."
+          },
+          "kz_check": true
          },
          {
           "q": "Would you mind ___ the window?",
@@ -3249,7 +6120,18 @@
            "opened"
           ],
           "a": 0,
-          "e": "Mind + -ing."
+          "e": "Mind + -ing.",
+          "kz": {
+           "q": "Would you mind ___ the window?",
+           "o": [
+            "opening",
+            "to open",
+            "open",
+            "opened"
+           ],
+           "e": "Mind + -ing."
+          },
+          "kz_check": true
          }
         ],
         "hard": [
@@ -3262,7 +6144,18 @@
            "saw"
           ],
           "a": 0,
-          "e": "To здесь — предлог."
+          "e": "To здесь — предлог.",
+          "kz": {
+           "q": "I'm looking forward to ___ you.",
+           "o": [
+            "seeing",
+            "see",
+            "to see",
+            "saw"
+           ],
+           "e": "Мұндағы to — предлог."
+          },
+          "kz_check": true
          },
          {
           "q": "She avoided ___ about the problem.",
@@ -3273,7 +6166,18 @@
            "talked"
           ],
           "a": 0,
-          "e": "Avoid + -ing."
+          "e": "Avoid + -ing.",
+          "kz": {
+           "q": "She avoided ___ about the problem.",
+           "o": [
+            "talking",
+            "to talk",
+            "talk",
+            "talked"
+           ],
+           "e": "Avoid + -ing."
+          },
+          "kz_check": true
          },
          {
           "q": "I hope ___ the competition.",
@@ -3284,7 +6188,18 @@
            "won"
           ],
           "a": 0,
-          "e": "Hope + to."
+          "e": "Hope + to.",
+          "kz": {
+           "q": "I hope ___ the competition.",
+           "o": [
+            "to win",
+            "winning",
+            "win",
+            "won"
+           ],
+           "e": "Hope + to."
+          },
+          "kz_check": true
          }
         ],
         "olympiad": [
@@ -3304,7 +6219,23 @@
            "buy",
            "bought"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«On the way home I stopped ___ a newspaper.» (сатып алу үшін тоқтады)",
+           "o": [
+            "to buy",
+            "buying",
+            "buy",
+            "bought"
+           ],
+           "hints": [
+            "stop + to — мақсат.",
+            "stop + -ing — тоқтату."
+           ],
+           "solution": "stop to do — бір нәрсе істеу үшін тоқтау; stop doing — істеуді қою.",
+           "e": "stop to do — бір нәрсе істеу үшін тоқтау; stop doing — істеуді қою.."
+          },
+          "kz_check": true
          },
          {
           "q": "«Remember ___ the lights before you leave!»",
@@ -3322,7 +6253,23 @@
            "turn off",
            "turned off"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«Remember ___ the lights before you leave!»",
+           "o": [
+            "to turn off",
+            "turning off",
+            "turn off",
+            "turned off"
+           ],
+           "hints": [
+            "Болашақта істеуді ұмытпа.",
+            "remember + to."
+           ],
+           "solution": "Remember to turn off — сөндіруді ұмытпа.",
+           "e": "Remember to turn off — сөндіруді ұмытпа.."
+          },
+          "kz_check": true
          },
          {
           "q": "«I'm looking forward to ___ you.»",
@@ -3340,10 +6287,31 @@
            "to see",
            "saw"
           ],
-          "a": 0
+          "a": 0,
+          "kz": {
+           "q": "«I'm looking forward to ___ you.»",
+           "o": [
+            "seeing",
+            "see",
+            "to see",
+            "saw"
+           ],
+           "hints": [
+            "Мұндағы to — предлог.",
+            "Предлогтан кейін — -ing."
+           ],
+           "solution": "seeing.",
+           "e": "seeing.."
+          },
+          "kz_check": true
          }
         ]
-       }
+       },
+       "kz": {
+        "title": "Герундий және инфинитив",
+        "explain": "Кейбір етістіктерден кейін герундий (V-ing) қолданылады: enjoy, finish, avoid, mind, like/love/hate (жиірек), suggest. Басқаларынан кейін — to бар инфинитив: want, decide, hope, plan, agree, would like. Предлогтардан кейін әрқашан герундий: interested in reading. Модаль етістіктерден кейін — to-сыз инфинитив."
+       },
+       "kz_check": true
       }
      ]
     }
