@@ -40,7 +40,7 @@ class T:
         assert self.ru["solution"] and self.kz["solution"] and self.ru["q"] and self.kz["q"], where
         for lang in (self.ru, self.kz):          # опечатки вида «едennen»: кириллица и латиница в одном слове
             text = " ".join([lang["q"], lang["solution"], *lang["hints"]])
-            bad = [w for w in MIXED.findall(text) if not re.fullmatch(r"[A-Za-z]+_[а-яёәғқңөұүһі]+|[а-яё]+_[a-z]+", w, re.I)]
+            bad = [w for w in MIXED.findall(text) if not re.fullmatch(r"[A-Za-z]+_[а-яёәғқңөұүһі]+[\d²³⁰-⁹₀-₉]*|[а-яё]+_[a-z]+", w, re.I)]
             assert not bad, f"{where}: смешаны алфавиты в словах {bad[:3]}"
         for i, (x, r) in enumerate(zip(self.answer, self.rng)):
             assert r[0] - 1e-9 * abs(r[0]) - 1e-12 <= x <= r[1] + 1e-9 * abs(r[1]) + 1e-12, f"{where}: ответ {x} вне диапазона {r}"
