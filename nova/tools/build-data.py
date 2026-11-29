@@ -13,6 +13,7 @@
     python3 tools/build-data.py
 """
 import json
+import re
 import pathlib
 import sys
 
@@ -38,7 +39,7 @@ MIN_QUESTIONS = 3
 
 
 def check_subject(sid, data):
-    errors, stats = [], {"topics": 0, "questions": 0, "check": 0, "kz": 0, "olymp": 0, "olymp_real": 0}
+    errors, stats = [], {"topics": 0, "questions": 0, "check": 0, "kz": 0, "olymp": 0, "olymp_real": 0, "strong": 0}
     if data.get("id") != sid:
         errors.append(f"поле id должно быть «{sid}»")
     ids = set()
@@ -59,6 +60,9 @@ def check_subject(sid, data):
                 for key in ("id", "title", "explain", "levels"):
                     if not t.get(key):
                         errors.append(f"{where}: нет поля «{key}»")
+                lvls = t.get("levels", {})
+                if all(len(lvls.get(x, [])) >= 5 and all("tol" in q or "samples" in q for q in lvls.get(x, [])) for x in ("hard", "olympiad")):
+                    stats["strong"] += 1          # уровни 3–4 переделаны: ≥5 задач с вводом ответа
                 for lv in LEVELS:
                     qs = t.get("levels", {}).get(lv, [])
                     if len(qs) < MIN_QUESTIONS:
@@ -89,6 +93,12 @@ def check_subject(sid, data):
                                 errors.append(f"{where}/{lv}#{n}: нужно 1–2 подсказки (hints)")
                             if not q.get("solution"):
                                 errors.append(f"{where}/{lv}#{n}: нужно полное решение (solution)")
+                        if "tol" in q:               # числовая задача уровня 3–4 (проверена tools/tasks)
+                            nums = re.findall(r"-?\d+(?:[.,]\d+)?", str(q.get("answer", "")))
+                            if not nums or not (0 < q["tol"] <= 0.05):
+                                errors.append(f"{where}/{lv}#{n}: числовой задаче нужны answer с числами и tol в (0; 0.05]")
+                            if not (1 <= len(q.get("hints", [])) <= 2) or not q.get("solution"):
+                                errors.append(f"{where}/{lv}#{n}: числовой задаче нужны 1–2 подсказки и решение")
                         kz = q.get("kz")
                         if kz:
                             if o and len(kz.get("o", [])) != len(o):
@@ -118,7 +128,7 @@ def main():
             % (sid, json.dumps(sid), json.dumps(data, ensure_ascii=False)), encoding="utf-8")
         print(f"  {sid:12} классов: {len(data['classes'])}, тем: {stats['topics']}, "
               f"вопросов: {stats['questions']}, на проверку: {stats['check']}, на казахском: {stats['kz']}, "
-              f"олимп. задач: {stats['olymp']} (с реальным источником: {stats['olymp_real']})")
+              f"олимп. задач: {stats['olymp']} (с реальным источником: {stats['olymp_real']}), уровни 3–4 усилены: {stats['strong']}/{stats['topics']}")
     if all_errors:
         print("\nОШИБКИ В ДАННЫХ:")
         for e in all_errors:
