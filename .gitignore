@@ -5,3 +5,4 @@ videos/*
 # Кадры и раскадровки — генерируются заново из видео
 frames/*
 !frames/.gitkeep
+__pycache__/
