@@ -41,7 +41,7 @@ const shift = (ans, k) => ans.split(";").map(x => {
   // первые темы каждого предмета (не больше 4 всего)
   const seen = new Set(), sample = strong.filter(([sid]) => !seen.has(sid) && seen.add(sid)).concat(strong).slice(0, 4);
   for (const [sid, g, t] of [...new Map(sample.map(x => [x[2].id, x])).values()]) {
-    for (const [level, k, expectAll] of [["hard", 1.01, true], ["olympiad", 1.06, false]]) {
+    for (const [level, kf, expectAll] of [["hard", tol => 1 + tol / 2, true], ["olympiad", tol => 1 + Math.max(3 * tol, 0.06), false]]) {
       const qs = t.levels[level];
       await page.goto(BASE + "#/"); await page.evaluate(() => localStorage.clear());
       await page.goto(BASE + `#/q/${sid}/${g}/${t.id}/${level}`); await page.reload(); await page.waitForSelector(".question");
@@ -52,13 +52,13 @@ const shift = (ans, k) => ans.split(";").map(x => {
           await page.click("#hintBtn");
           ok((await page.$$(".hint")).length === 1, `${t.id}/${level}: подсказка открывается`);
         }
-        await page.fill("#ansInput", shift(q.answer, k));
+        await page.fill("#ansInput", shift(q.answer, kf(q.tol)));
         await page.click("#nextQ");
       }
       await page.waitForSelector(".result-top h2");
       const head = await page.textContent(".result-top h2");
       ok(expectAll ? head.startsWith(`${qs.length} из`) : head.startsWith(`0 из`),
-        `${t.id}/${level}: ответы с отклонением ${Math.round((k - 1) * 100)}% ${expectAll ? "засчитаны" : "не засчитаны"} (${head.trim()})`);
+        `${t.id}/${level}: ответы ${expectAll ? "в пределах допуска засчитаны" : "за пределами допуска не засчитаны"} (${head.trim()})`);
     }
     // решение и казахский язык
     await page.goto(BASE + `#/q/${sid}/${g}/${t.id}/olympiad`); await page.reload(); await page.waitForSelector(".question");

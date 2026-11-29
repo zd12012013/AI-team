@@ -42,6 +42,7 @@ class T:
             text = " ".join([lang["q"], lang["solution"], *lang["hints"]])
             bad = [w for w in MIXED.findall(text) if not re.fullmatch(r"[A-Za-z]+_[а-яёәғқңөұүһі]+[\d²³⁰-⁹₀-₉]*|[а-яё]+_[a-z]+", w, re.I)]
             assert not bad, f"{where}: смешаны алфавиты в словах {bad[:3]}"
+            assert not re.search("[\u00ad\u200b-\u200f\ufeff]", text), f"{where}: невидимый символ в тексте"
         for i, (x, r) in enumerate(zip(self.answer, self.rng)):
             assert r[0] - 1e-9 * abs(r[0]) - 1e-12 <= x <= r[1] + 1e-9 * abs(r[1]) + 1e-12, f"{where}: ответ {x} вне диапазона {r}"
         assert all(abs(x) > 1e-12 for x in self.answer), f"{where}: нулевой ответ не проверить в процентах"
@@ -59,6 +60,12 @@ class T:
         if self.level == 4:
             q.update(source="style", check=True)
         return q
+
+
+def exact_tol(t):
+    """Для точных (математических) ответов: допуск — только на показанное округление, но не меньше 10⁻⁴."""
+    need = max(abs(float(n(x, t.d).replace(" ", "").replace(",", ".")) - x) / abs(x) for x in t.answer)
+    return max(1e-4, round(need * 2.2, 6))
 
 
 def close(a, b, rel=1e-6):
