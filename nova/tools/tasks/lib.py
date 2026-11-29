@@ -4,7 +4,10 @@
 Ответ ВЫЧИСЛЯЕТСЯ кодом, а check — независимая проверка (обратный расчёт, баланс масс и т. п.):
 задача не попадёт в данные, если check не прошёл или ответ вне правдоподобного диапазона (rng).
 """
+import re
 from dataclasses import dataclass, field
+
+MIXED = re.compile(r"\b(?=\w*[а-яёәғқңөұүһі])(?=\w*[a-z])\w+\b", re.I)
 
 
 def n(x, d=2):
@@ -35,6 +38,10 @@ class T:
         assert self.check is True, f"{where}: независимая проверка не прошла"
         assert 1 <= len(self.ru["hints"]) <= 2 and 1 <= len(self.kz["hints"]) <= 2, f"{where}: 1–2 подсказки"
         assert self.ru["solution"] and self.kz["solution"] and self.ru["q"] and self.kz["q"], where
+        for lang in (self.ru, self.kz):          # опечатки вида «едennen»: кириллица и латиница в одном слове
+            text = " ".join([lang["q"], lang["solution"], *lang["hints"]])
+            bad = [w for w in MIXED.findall(text) if not re.fullmatch(r"[A-Za-z]+_[а-яёәғқңөұүһі]+|[а-яё]+_[a-z]+", w, re.I)]
+            assert not bad, f"{where}: смешаны алфавиты в словах {bad[:3]}"
         for i, (x, r) in enumerate(zip(self.answer, self.rng)):
             assert r[0] <= x <= r[1], f"{where}: ответ {x} вне диапазона {r}"
         assert all(abs(x) > 1e-12 for x in self.answer), f"{where}: нулевой ответ не проверить в процентах"
@@ -56,3 +63,8 @@ class T:
 
 def close(a, b, rel=1e-6):
     return abs(a - b) <= rel * max(abs(a), abs(b), 1e-12)
+
+
+def D(q, hints, solution):
+    """Короткая запись текста задачи: D(условие, [подсказки] или строка, решение)."""
+    return dict(q=q, hints=hints if isinstance(hints, list) else [hints], solution=solution)
