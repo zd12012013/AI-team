@@ -1,6 +1,7 @@
 """Физика 9: «Равномерное движение по окружности» — уровни 3–4."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p9-circle"
 pi = math.pi
@@ -57,7 +58,7 @@ def tasks():
           "Екі санды «;» арқылы енгіз.",
           ["Минут тілі 1 сағатта, сағат тілі 12 сағатта бір айналым жасайды.", "v = ω·R → жылдамдықтар қатынасы = 12 · 4/3."],
           f"ω_мин / ω_сағ = 12.\nv_мин / v_сағ = 12 · 4 / 3 = {n(v_ratio)}."),
-        answer=[w_ratio, v_ratio], check=True, rng=[(12, 12), (16, 16)], d=0))
+        answer=[w_ratio, v_ratio], check=close((2 * math.pi / 3600) / (2 * math.pi / 43200), w_ratio) and close((2 * math.pi / 3600 * 4) / (2 * math.pi / 43200 * 3), v_ratio), rng=[(12, 12), (16, 16)], d=0))
 
     # 3.5 Центрифуга
     R, a = 0.1, 1e4

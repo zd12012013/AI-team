@@ -1,6 +1,7 @@
 """Физика 10: «Относительность движения. Закон сложения скоростей» — уровни 3–4."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p10-relative"
 deg, rad = math.degrees, math.radians
@@ -20,7 +21,7 @@ def tasks():
           "және оны ағыс бойымен неше метрге ығыстыратынын тап. Екі санды «;» арқылы енгіз.",
           ["Өзенге көлденең қайық өз 4 м/с жылдамдығымен қозғалады — ағыс бұған әсер етпейді.", "Ығысу = u·t."],
           f"t = 120 / 4 = {n(t)} с.\nЫғысу: 3 · {n(t)} = {n(u * t)} м."),
-        answer=[t, u * t], check=True, rng=[(30, 30), (90, 90)], d=0))
+        answer=[t, u * t], check=close(first_time(lambda tt: v * tt - d, 100, 1e-4), t, 1e-3) and close(math.hypot(d, u * t), math.hypot(v, u) * t), rng=[(30, 30), (90, 90)], d=0))
 
     # 3.2 Переправа точно напротив
     v, u, d = 5, 3, 120
@@ -48,7 +49,7 @@ def tasks():
           "және бір бағытта жүрсе (екіншісі озады), екінші пойыз терезенің жанынан неше секундта өтеді? Екі санды «;» арқылы енгіз.",
           ["Қарсы жүргенде жылдамдықтар қосылады: 15 + 20 м/с.", "Бір бағытта — азайтылады: 20 − 15 м/с."],
           f"Қарсы: 175 / 35 = {n(L / (v1 + v2))} с.\nОзу: 175 / 5 = {n(L / (v2 - v1))} с."),
-        answer=[L / (v1 + v2), L / (v2 - v1)], check=True, rng=[(5, 5), (35, 35)], d=0))
+        answer=[L / (v1 + v2), L / (v2 - v1)], check=close(first_time(lambda tt: v1 * tt - (L - v2 * tt), 100, 1e-4), L / (v1 + v2), 1e-3) and close(first_time(lambda tt: (v2 * tt - L) - v1 * tt, 100, 1e-4), L / (v2 - v1), 1e-3), rng=[(5, 5), (35, 35)], d=0))
 
     # 3.4 Дождь за окном автомобиля
     vr, vc = 8, 6
@@ -61,7 +62,7 @@ def tasks():
           "және олардың бүйір әйнектегі іздері тік сызыққа қандай бұрышпен көрінеді (°)? Екі санды «;» арқылы енгіз.",
           ["v_сал = v_тамшы − v_көлік: перпендикуляр векторлар қосылады.", "tg α = 6/8."],
           f"v = √(8² + 6²) = {n(math.hypot(vr, vc))} м/с.\nα = arctg(6/8) ≈ {n(deg(math.atan(vc / vr)), 1)}°."),
-        answer=[math.hypot(vr, vc), deg(math.atan(vc / vr))], check=True, rng=[(10, 10), (36.8, 37)], d=1))
+        answer=[math.hypot(vr, vc), deg(math.atan(vc / vr))], check=close(angle_between((0, -vr), (-vc, -vr)), deg(math.atan(vc / vr))) and close(math.hypot(-vc, -vr), math.hypot(vr, vc)), rng=[(10, 10), (36.8, 37)], d=1))
 
     # 3.5 По эскалатору вверх и вниз
     ve, vm, L = 1, 2, 30
@@ -74,7 +75,7 @@ def tasks():
           "ал сол (жоғары қозғалатын) эскалатормен төмен жүгірсе неше секундта түседі? Екі санды «;» арқылы енгіз.",
           ["Жоғары: жерге қатысты 2 + 1 м/с.", "Қозғалысқа қарсы төмен: 2 − 1 м/с."],
           f"Жоғары: 30 / 3 = {n(L / (vm + ve))} с.\nТөмен: 30 / 1 = {n(L / (vm - ve))} с."),
-        answer=[L / (vm + ve), L / (vm - ve)], check=True, rng=[(10, 10), (30, 30)], d=0))
+        answer=[L / (vm + ve), L / (vm - ve)], check=close(first_time(lambda tt: (vm + ve) * tt - L, 100, 1e-4), L / (vm + ve), 1e-3) and close(first_time(lambda tt: (vm - ve) * tt - L, 100, 1e-4), L / (vm - ve), 1e-3), rng=[(10, 10), (30, 30)], d=0))
 
     # ---------- УРОВЕНЬ 4 ----------
     # 4.1 Самолёт при боковом ветре

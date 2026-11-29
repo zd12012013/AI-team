@@ -1,6 +1,7 @@
 """Физика 9: «Законы Ньютона» — уровни 3–4 (g = 10 м/с²)."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p9-newton"
 G = 10
@@ -34,7 +35,7 @@ def tasks():
           "Екі санды «;» арқылы енгіз.",
           ["Таразы N реакция күшін көрсетеді.", "Жоғары: N = m(g + a); төмен: N = m(g − a)."],
           f"Жоғары: 70 · 12 = {n(m * (G + a))} Н.\nТөмен: 70 · 8 = {n(m * (G - a))} Н."),
-        answer=[m * (G + a), m * (G - a)], check=True, rng=[(840, 840), (560, 560)], d=0))
+        answer=[m * (G + a), m * (G - a)], check=close((m * (G + a) + m * (G - a)) / 2, m * G) and close(m * (G + a) - m * (G - a), 2 * m * a), rng=[(840, 840), (560, 560)], d=0))
 
     # 3.3 Два бруска, толкаем
     m1, m2, F = 2, 3, 10
@@ -131,7 +132,7 @@ def tasks():
           "Екі санды «;» арқылы енгіз.",
           ["Ең үлкен тежелу үдеуін үйкеліс күші береді: a = μg (масса қысқарады).", "s = v²/(2a), t = v/a."],
           f"a = 0,5 · 10 = {n(a)} м/с².\ns = 400 / 10 = {n(v * v / (2 * a))} м; t = 20 / 5 = {n(v / a)} с. Массаға тәуелсіз."),
-        answer=[v * v / (2 * a), v / a], check=True, rng=[(40, 40), (4, 4)], d=0))
+        answer=[v * v / (2 * a), v / a], check=close(brake(v, a)[0], v * v / (2 * a), 1e-3) and close(brake(v, a)[1], v / a, 1e-3), rng=[(40, 40), (4, 4)], d=0))
 
     # 4.5 Три бруска в связке
     m1, m2, m3, F = 3, 2, 1, 12

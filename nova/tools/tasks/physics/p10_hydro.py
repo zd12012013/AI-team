@@ -1,6 +1,7 @@
 """Физика 10: «Гидро- и аэродинамика. Уравнение Бернулли» — уровни 3–4 (g = 10 м/с², вода 1000 кг/м³)."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p10-hydro"
 G, RW = 10, 1000
@@ -57,7 +58,7 @@ def tasks():
           "Екі санды «;» арқылы енгіз.",
           ["v = Q / S.", "Ағынның биіктігі: h = v² / (2g)."],
           f"v = 0,0005 / 0,0001 = {n(v)} м/с.\nh = 25 / 20 = {n(v * v / (2 * G))} м."),
-        answer=[v, v * v / (2 * G)], check=True, rng=[(5, 5), (1.25, 1.25)], d=2))
+        answer=[v, v * v / (2 * G)], check=close(throw_up(v, G)[0], v * v / (2 * G), 1e-3) and close(v * S, Q), rng=[(5, 5), (1.25, 1.25)], d=2))
 
     # 3.4 Подъёмная сила крыла
     ra, vt, vb, S = 1.29, 60, 50, 20

@@ -1,6 +1,7 @@
 """Физика 9: «Свободное падение. Движение тела, брошенного вертикально вверх» — уровни 3–4 (g = 10 м/с²)."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p9-freefall"
 G = 10
@@ -29,7 +30,7 @@ def tasks():
         D("Доп 20 м/с жылдамдықпен тік жоғары лақтырылды. Ең үлкен көтерілу биіктігін (м) және ол лақтырылған нүктеге қайтып оралатын уақытты (с) тап. Екі санды «;» арқылы енгіз.",
           ["H = v₀² / (2g).", "Көтерілу уақыты v₀/g, барып-қайту — екі есе көп."],
           f"H = 20² / 20 = {n(v * v / (2 * G))} м.\nt = 2 · 20 / 10 = {n(2 * v / G)} с."),
-        answer=[v * v / (2 * G), 2 * v / G], check=True, rng=[(20, 20), (4, 4)], d=0))
+        answer=[v * v / (2 * G), 2 * v / G], check=close(throw_up(v, G)[0], v * v / (2 * G), 1e-3) and close(throw_up(v, G)[1], 2 * v / G, 1e-3), rng=[(20, 20), (4, 4)], d=0))
 
     # 3.3 Путь за последнюю секунду
     h = 80

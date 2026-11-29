@@ -1,6 +1,7 @@
 """Физика 8: «Электрический ток. Сила тока. Напряжение» — уровни 3–4 (e = 1,6·10⁻¹⁹ Кл, m_e = 9,1·10⁻³¹ кг)."""
 import math
 from lib import T, D, n, close
+from lib import throw_up, brake, first_time, reflect, angle_between, count_images, spring_reading
 
 SID, TOPIC = "physics", "p8-current"
 E, ME = 1.6e-19, 9.1e-31
@@ -54,7 +55,7 @@ def tasks():
         D("Найзағай 100 млн В кернеуде 1 мс ішінде 20 Кл заряд тасымалдайды. Орташа ток күшін (кА) және бөлінген энергияны (ГДж) тап. Екі санды «;» арқылы енгіз.",
           ["I = q / t.", "W = q·U; 1 ГДж = 10⁹ Дж."],
           f"I = 20 / 0,001 = {n(q / t)} А = {n(q / t / 1000)} кА.\nW = 20 · 10⁸ = {n(q * U)} Дж = {n(q * U / 1e9)} ГДж."),
-        answer=[q / t / 1000, q * U / 1e9], check=True, rng=[(20, 20), (2, 2)], d=0))
+        answer=[q / t / 1000, q * U / 1e9], check=close((q / t) * U * t / 1e9, 2) and close((q / t) * t, q), rng=[(20, 20), (2, 2)], d=0))
 
     # 3.5 Электроны за минуту
     I, t = 2, 60
