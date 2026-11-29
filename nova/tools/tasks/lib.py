@@ -61,6 +61,12 @@ class T:
         return q
 
 
+def exact_tol(t):
+    """Для точных (математических) ответов: допуск — только на показанное округление, но не меньше 10⁻⁴."""
+    need = max(abs(float(n(x, t.d).replace(" ", "").replace(",", ".")) - x) / abs(x) for x in t.answer)
+    return max(1e-4, round(need * 2.2, 6))
+
+
 def close(a, b, rel=1e-6):
     return abs(a - b) <= rel * max(abs(a), abs(b), 1e-12)
 

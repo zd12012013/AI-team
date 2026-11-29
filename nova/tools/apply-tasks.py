@@ -29,6 +29,10 @@ def main(sid, only=None):
     for f in files:
         m = load(f)
         tasks = m.tasks()
+        if getattr(m, "EXACT", False):          # математика: ответ должен совпасть точно (до показанного округления)
+            from lib import exact_tol
+            for t in tasks:
+                t.tol = exact_tol(t)
         for i, t in enumerate(tasks, 1):
             t.validate(f"{f.stem}#{i}")
         l3 = [t.to_json() for t in tasks if t.level == 3]
@@ -44,3 +48,6 @@ def main(sid, only=None):
 
 if __name__ == "__main__":
     main(sys.argv[1], set(sys.argv[2:]) or None)
+    import subprocess                       # сразу пересобираем данные сайта, иначе браузер покажет старые задачи
+    r = subprocess.run([sys.executable, str(ROOT / "build-data.py")], capture_output=True, text=True)
+    print("build-data:", "OK" if r.returncode == 0 else r.stdout[-500:] + r.stderr[-500:])
