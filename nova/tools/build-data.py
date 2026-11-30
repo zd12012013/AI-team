@@ -139,7 +139,62 @@ def main():
         "// АВТОМАТИЧЕСКИ СОЗДАННЫЙ ФАЙЛ — не редактируй! Источник: data/index.json\n"
         "(window.NOVA_DATA = window.NOVA_DATA || {}).index = %s;\n" % json.dumps(index, ensure_ascii=False),
         encoding="utf-8")
+    build_ai_knowledge()
     print(f"OK: предметов готово — {len(index)}")
+
+
+def _strip_comments(text):
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S).strip()
+
+
+def parse_facts(text):
+    """prompts/site-facts.md → карточки {title, keys, link, ru, kz}."""
+    cards = []
+    for block in re.split(r"^## ", _strip_comments(text), flags=re.M)[1:]:
+        lines = block.strip().split("\n")
+        card = {"title": lines[0].strip(), "keys": "", "link": "", "ru": "", "kz": ""}
+        ru = []
+        for line in lines[1:]:
+            m = re.match(r"^(keys|link|kz):\s*(.*)$", line)
+            if m:
+                card[m.group(1)] = m.group(2).strip()
+            elif line.strip():
+                ru.append(line.strip())
+        card["ru"] = " ".join(ru)
+        if not card["ru"]:
+            raise SystemExit(f"site-facts.md: в разделе «{card['title']}» нет текста")
+        cards.append(card)
+    return cards
+
+
+def build_ai_knowledge():
+    """Знания NOVA AI: системный промпт, факты о сайте и оглавление всех тем → data/js/ai-knowledge.js.
+    Пересобирается при каждом запуске, поэтому бот сразу «знает» новые темы и правки."""
+    prompts = ROOT / "prompts"
+    prompt = _strip_comments((prompts / "assistant.md").read_text(encoding="utf-8"))
+    for ph in ("{{ЯЗЫК}}", "{{УЧЕНИК}}", "{{КОНТАКТ}}", "{{ФАКТЫ}}", "{{МАТЕРИАЛЫ}}", "{{СТРАНИЦА}}"):
+        if ph not in prompt:
+            raise SystemExit(f"prompts/assistant.md: потерялась подстановка {ph}")
+    facts = parse_facts((prompts / "site-facts.md").read_text(encoding="utf-8"))
+    clip = lambda t, n: (t or "")[:n]
+    topics = []
+    for sid in GRADES:
+        path = DATA / f"{sid}.json"
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for g, cls in data["classes"].items():
+            for sec in cls["sections"]:
+                for t in sec["topics"]:
+                    kz = t.get("kz") or {}
+                    topics.append({"s": sid, "g": g, "id": t["id"], "t": t["title"], "tk": kz.get("title", ""),
+                                   "sec": sec["title"], "x": clip(t.get("explain"), 700), "xk": clip(kz.get("explain"), 700),
+                                   "f": t.get("formula", "")})
+    kb = {"prompt": prompt, "facts": facts, "topics": topics}
+    (OUT_JS / "ai-knowledge.js").write_text(
+        "// АВТОМАТИЧЕСКИ СОЗДАННЫЙ ФАЙЛ — не редактируй! Источники: prompts/*.md и data/*.json\n"
+        "window.NOVA_AI_KB = %s;\n" % json.dumps(kb, ensure_ascii=False), encoding="utf-8")
+    print(f"  NOVA AI: промпт {len(prompt)} симв., карточек о сайте {len(facts)}, тем в поиске {len(topics)}")
 
 
 if __name__ == "__main__":

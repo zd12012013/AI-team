@@ -260,7 +260,26 @@ button.chip.active, .chip.on { background: var(--accent-light); border-color: va
 .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
 @keyframes blink { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
 .ai-foot { display: flex; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.ai-foot input { flex: 1; }
+.ai-foot { align-items: flex-end; }
+.ai-input-wrap { flex: 1; position: relative; display: flex; }
+.ai-foot textarea { flex: 1; resize: none; min-height: 44px; max-height: 140px; line-height: 1.4; font: inherit; }
+.ai-count { position: absolute; right: 10px; bottom: -16px; font-size: .7rem; color: var(--muted); }
+.ai-count.over { color: var(--danger); font-weight: 800; }
+.ai-note { margin: 6px 16px 0; padding: 6px 10px; border-radius: 10px; background: #fff4dc; color: #7a4a00; font-size: .8rem; font-weight: 650; }
+.ai-head-t { min-width: 0; }
+.ai-head-t small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ai-new { white-space: nowrap; padding: 5px 10px; font-size: .78rem; }
+.ai-head > .row { flex-wrap: nowrap; flex: none; }
+.msg a { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.msg.me a { color: #fff; }
+.ai-panel :focus-visible:not(textarea), .ai-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 699px) {
+  .ai-panel { height: 100dvh; border-radius: 0; }
+  body.ai-open { overflow: hidden; }
+  .ai-new { padding: 5px 9px; font-size: .95rem; }
+  .ai-new-lbl { display: none; }
+  .ai-mode { font-size: .66rem; padding: 3px 7px; }
+}
 .explain-btn { margin-top: 6px; }
 
 /* =====================================================================
@@ -436,26 +455,24 @@ main.wrap { padding-bottom: 90px; }
 <main class="wrap"><div id="app"></div></main>
 
 <!-- NOVA AI: кнопка на каждой странице и панель чата -->
-<button class="ai-fab" id="aiFab" type="button" aria-label="NOVA AI"><span class="fab-ico">🤖</span><span>NOVA AI</span></button>
+<button class="ai-fab" id="aiFab" type="button" aria-label="NOVA AI" aria-controls="aiPanel" aria-expanded="false"><span class="fab-ico" aria-hidden="true">🤖</span><span>NOVA AI</span></button>
 <div class="ai-backdrop" id="aiBackdrop"></div>
-<aside class="ai-panel" id="aiPanel" aria-label="NOVA AI" aria-hidden="true">
+<aside class="ai-panel" id="aiPanel" role="dialog" aria-label="NOVA AI" aria-hidden="true">
   <div class="ai-head">
-    <div><b id="aiTitle">NOVA AI</b><small id="aiSub"></small></div>
-    <div class="row" style="gap:6px"><span class="ai-mode" id="aiMode"></span><button class="icon-btn" id="aiClose" aria-label="✕">✕</button></div>
+    <div class="ai-head-t"><b id="aiTitle">NOVA AI</b><small id="aiSub"></small></div>
+    <div class="row" style="gap:6px"><span class="ai-mode" id="aiMode"></span><button class="btn btn-sm btn-ghost ai-new" id="aiNew" type="button"></button><button class="icon-btn" id="aiClose" type="button" aria-label="Закрыть чат">✕</button></div>
   </div>
   <div class="ai-limit" id="aiLimit" hidden></div>
-  <div class="ai-body" id="aiBody"></div>
-  <div class="ai-quick">
-    <button type="button" data-quick="simpler"></button>
-    <button type="button" data-quick="example"></button>
-    <button type="button" data-quick="check"></button>
-    <button type="button" data-quick="similar"></button>
-    <button type="button" data-quick="solution" class="sol"></button>
-  </div>
+  <div class="ai-body" id="aiBody" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="ai-quick" id="aiQuick"></div>
+  <div class="ai-note" id="aiNote" role="status" hidden></div>
   <form class="ai-foot" id="aiForm" autocomplete="off">
-    <input type="text" id="aiInput" maxlength="1500">
+    <div class="ai-input-wrap">
+      <textarea id="aiInput" rows="1" aria-label="Сообщение для NOVA AI"></textarea>
+      <small class="ai-count" id="aiCount" hidden></small>
+    </div>
     <button class="btn btn-ghost" type="button" id="aiStop" hidden>■</button>
-    <button class="btn btn-primary" type="submit" aria-label="➤">➤</button>
+    <button class="btn btn-primary" type="submit" id="aiSend" aria-label="Отправить">➤</button>
   </form>
 </aside>
 
@@ -1572,6 +1589,8 @@ function renderTeam(view) {
 })();
 </script>
 <script src="js/limit.js"></script>
+<script src="js/ai-config.js"></script>
+<script src="js/ai-search.js"></script>
 <script src="js/ai.js"></script>
 </body>
 </html>
