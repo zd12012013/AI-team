@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Проверка и сборка данных NOVA.
+Проверка и сборка данных NEXORA.
 
 Источник данных — файлы data/<предмет>.json (их дописывает команда).
 Скрипт:
@@ -168,7 +168,7 @@ def parse_facts(text):
 
 
 def build_ai_knowledge():
-    """Знания NOVA AI: системный промпт, факты о сайте и оглавление всех тем → data/js/ai-knowledge.js.
+    """Знания NEXORA AI: системный промпт, факты о сайте и оглавление всех тем → data/js/ai-knowledge.js.
     Пересобирается при каждом запуске, поэтому бот сразу «знает» новые темы и правки."""
     prompts = ROOT / "prompts"
     prompt = _strip_comments((prompts / "assistant.md").read_text(encoding="utf-8"))
@@ -194,7 +194,7 @@ def build_ai_knowledge():
     (OUT_JS / "ai-knowledge.js").write_text(
         "// АВТОМАТИЧЕСКИ СОЗДАННЫЙ ФАЙЛ — не редактируй! Источники: prompts/*.md и data/*.json\n"
         "window.NOVA_AI_KB = %s;\n" % json.dumps(kb, ensure_ascii=False), encoding="utf-8")
-    print(f"  NOVA AI: промпт {len(prompt)} симв., карточек о сайте {len(facts)}, тем в поиске {len(topics)}")
+    print(f"  NEXORA AI: промпт {len(prompt)} симв., карточек о сайте {len(facts)}, тем в поиске {len(topics)}")
 
 
 if __name__ == "__main__":

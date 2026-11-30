@@ -3,7 +3,7 @@
    • в режиме ҚАЗ на основных страницах нет русских фраз интерфейса;
    • непереведённое содержимое показано по-русски с пометкой «аудармасы жоқ»,
      переведённое — по-казахски;
-   • NOVA AI и Premium тоже на казахском. */
+   • NEXORA AI и Premium тоже на казахском. */
 const { chromium } = require("playwright");
 const path = require("path");
 const BASE = "file://" + path.resolve(__dirname, "..", "index.html");
@@ -78,13 +78,13 @@ const RU_UI = ["Предметы", "Настройки", "Выбери клас�
     await shot("quiz");
   }
 
-  // NOVA AI
+  // NEXORA AI
   await page.click("#aiFab"); await page.waitForSelector("#aiPanel.open");
   await page.waitForFunction(() => document.querySelector("#aiMode").textContent.includes("жеңілдетілген"));
   await page.click("[data-quick=simpler]"); await page.waitForFunction(() => document.querySelectorAll(".msg.bot .ai-disc").length >= 1);
   const ai = await page.textContent("#aiPanel");
-  ok(ai.includes("Бүгін қалды") && ai.includes("Қарапайым түсіндір") && ai.includes("ЖИ қателесуі мүмкін"), "NOVA AI на казахском");
-  left = await ruLeft(); ok(!left.length, "NOVA AI: нет русских фраз интерфейса " + (left.length ? left.join(", ") : ""));
+  ok(ai.includes("Бүгін қалды") && ai.includes("Қарапайым түсіндір") && ai.includes("ЖИ қателесуі мүмкін"), "NEXORA AI на казахском");
+  left = await ruLeft(); ok(!left.length, "NEXORA AI: нет русских фраз интерфейса " + (left.length ? left.join(", ") : ""));
   await shot("ai");
 
   // обратно на русский

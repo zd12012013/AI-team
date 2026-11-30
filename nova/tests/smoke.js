@@ -1,4 +1,4 @@
-/* Смоук-тест NOVA (Playwright).
+/* Смоук-тест NEXORA (Playwright).
    Запуск из папки nova:
      node tests/smoke.js            — открывает index.html напрямую (file://)
      node tests/smoke.js http://localhost:8000/   — через локальный сервер

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NOVA — школьная программа Казахстана</title>
-<meta name="description" content="NOVA: темы школьной программы РК с 5 по 11 класс, тесты четырёх уровней сложности, прогресс, слабые темы и AI-помощник «Объясни ошибку».">
+<title>NEXORA — школьная программа Казахстана</title>
+<meta name="description" content="NEXORA: темы школьной программы РК с 5 по 11 класс, тесты четырёх уровней сложности, прогресс, слабые темы и AI-помощник «Объясни ошибку».">
 <meta name="theme-color" content="#22A06B">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
 <style>
@@ -378,7 +378,7 @@ pre.code .blank { background: #ffd54a; color: #1b1b1b; padding: 0 4px; border-ra
 .example .io pre { margin: 4px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--bg-2); font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
 .option.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
 
-/* ---------- NOVA AI ---------- */
+/* ---------- NEXORA AI ---------- */
 .ai-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: .95rem; box-shadow: 0 8px 24px rgba(34, 160, 107, .4); cursor: pointer; transition: transform .2s var(--ease), opacity .2s; }
 .ai-fab:hover { transform: translateY(-2px); background: var(--accent-dark); }
 .ai-fab.hidden { opacity: 0; pointer-events: none; transform: scale(.8); }
@@ -405,7 +405,7 @@ pre.code .blank { background: #ffd54a; color: #1b1b1b; padding: 0 4px; border-ra
 #aiStop[hidden] { display: none; }
 main.wrap { padding-bottom: 90px; }
 
-/* ---------- NOVA Premium ---------- */
+/* ---------- NEXORA Premium ---------- */
 .plans { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 860px) { .plans { grid-template-columns: repeat(3, 1fr); align-items: start; } }
 .plan { position: relative; display: flex; flex-direction: column; gap: 6px; }
@@ -443,8 +443,8 @@ main.wrap { padding-bottom: 90px; }
 <!-- ================= ШАПКА ================= -->
 <header class="topbar">
   <div class="wrap">
-    <a class="logo" href="#/" aria-label="NOVA — на главную">
-      <b><span>✦</span> NOVA</b>
+    <a class="logo" href="#/" aria-label="NEXORA — на главную">
+      <b><span>✦</span> NEXORA</b>
       <small>SMART STUDENT PLATFORM</small>
     </a>
     <nav class="top-nav" id="topNav" aria-label="Разделы"></nav>
@@ -454,12 +454,12 @@ main.wrap { padding-bottom: 90px; }
 
 <main class="wrap"><div id="app"></div></main>
 
-<!-- NOVA AI: кнопка на каждой странице и панель чата -->
-<button class="ai-fab" id="aiFab" type="button" aria-label="NOVA AI" aria-controls="aiPanel" aria-expanded="false"><span class="fab-ico" aria-hidden="true">🤖</span><span>NOVA AI</span></button>
+<!-- NEXORA AI: кнопка на каждой странице и панель чата -->
+<button class="ai-fab" id="aiFab" type="button" aria-label="NEXORA AI" aria-controls="aiPanel" aria-expanded="false"><span class="fab-ico" aria-hidden="true">🤖</span><span>NEXORA AI</span></button>
 <div class="ai-backdrop" id="aiBackdrop"></div>
-<aside class="ai-panel" id="aiPanel" role="dialog" aria-label="NOVA AI" aria-hidden="true">
+<aside class="ai-panel" id="aiPanel" role="dialog" aria-label="NEXORA AI" aria-hidden="true">
   <div class="ai-head">
-    <div class="ai-head-t"><b id="aiTitle">NOVA AI</b><small id="aiSub"></small></div>
+    <div class="ai-head-t"><b id="aiTitle">NEXORA AI</b><small id="aiSub"></small></div>
     <div class="row" style="gap:6px"><span class="ai-mode" id="aiMode"></span><button class="btn btn-sm btn-ghost ai-new" id="aiNew" type="button"></button><button class="icon-btn" id="aiClose" type="button" aria-label="Закрыть чат">✕</button></div>
   </div>
   <div class="ai-limit" id="aiLimit" hidden></div>
@@ -468,7 +468,7 @@ main.wrap { padding-bottom: 90px; }
   <div class="ai-note" id="aiNote" role="status" hidden></div>
   <form class="ai-foot" id="aiForm" autocomplete="off">
     <div class="ai-input-wrap">
-      <textarea id="aiInput" rows="1" aria-label="Сообщение для NOVA AI"></textarea>
+      <textarea id="aiInput" rows="1" aria-label="Сообщение для NEXORA AI"></textarea>
       <small class="ai-count" id="aiCount" hidden></small>
     </div>
     <button class="btn btn-ghost" type="button" id="aiStop" hidden>■</button>
@@ -564,7 +564,7 @@ const qText = q => L(q, "q");
 const qOpts = q => (isKz() && q.kz?.o ? q.kz.o : q.o);
 const qExpl = q => L(q, "e");
 const levelName = l => tr(l.name);
-/** Что сейчас открыто — нужно NOVA AI для контекста. */
+/** Что сейчас открыто — нужно NEXORA AI для контекста. */
 let PAGE = {};
 
 const SUBJECTS = [
@@ -1128,7 +1128,7 @@ function renderSettings(view) {
     </section>
     <section class="card">
       <h3>${tr("🗂️ Данные")}</h3>
-      <p class="small muted">${tr("Прогресс, история тестов, задачи и команда хранятся только в этом браузере. NOVA не использует платные сервисы и ключи.")}</p>
+      <p class="small muted">${tr("Прогресс, история тестов, задачи и команда хранятся только в этом браузере. NEXORA не использует платные сервисы и ключи.")}</p>
       <button class="btn btn-ghost btn-danger" id="resetProgress">${tr("Сбросить прогресс и историю тестов")}</button>
     </section>`;
   $$("[data-setlang]", view).forEach(b => b.onclick = () => setLang(b.dataset.setlang));

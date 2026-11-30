@@ -1,11 +1,11 @@
 /* =====================================================================
-   NOVA AI — бесплатный помощник, который работает прямо в браузере.
+   NEXORA AI — бесплатный помощник, который работает прямо в браузере.
    • Системный промпт: prompts/assistant.md, факты о сайте: prompts/site-facts.md.
      Оба файла и оглавление всех тем собирает tools/build-data.py → data/js/ai-knowledge.js.
    • Настройки (модель, temperature, лимиты, контакт): js/ai-config.js.
-   • Поиск знаний: js/ai-search.js (BM25 по фактам о сайте и всем темам NOVA).
+   • Поиск знаний: js/ai-search.js (BM25 по фактам о сайте и всем темам NEXORA).
    • Модель: WebLLM в браузере. Без WebGPU — упрощённый режим: ответы из фактов о сайте,
-     тем NOVA и (для учебных вопросов) Википедии.
+     тем NEXORA и (для учебных вопросов) Википедии.
    • Разговор хранится в sessionStorage и переживает перезагрузку страницы.
    Использует общие функции и данные из index.html: $, $$, esc, store, SUBJECTS, DATA, quiz, PAGE,
    getLang, codeBlock, loadScript, topicTitle, topicExplain, qText, qOpts, qExpl, L, ansText, isRight, rightText.
@@ -16,19 +16,19 @@ const CFG = window.NOVA_AI_CONFIG;
 
 const AI_TXT = {
   ru: {
-    title: "NOVA AI", open: "Спросить NOVA AI",
-    hello: "Привет! Я **NOVA AI**. Помогу разобраться с темой, задачей или с тем, как устроен сайт. Спроси что угодно или нажми кнопку ниже.",
+    title: "NEXORA AI", open: "Спросить NEXORA AI",
+    hello: "Привет! Я **NEXORA AI**. Помогу разобраться с темой, задачей или с тем, как устроен сайт. Спроси что угодно или нажми кнопку ниже.",
     loading: "Загружаем помощника (~1 ГБ, только один раз)",
     loadingCache: "Запускаем помощника из памяти браузера…",
     loadingHint: "Модель работает прямо на твоём устройстве: бесплатно, а после загрузки — даже без интернета.",
     useLite: "Пока использовать упрощённый режим",
     lite: "упрощённый режим", device: "на устройстве", starting: "загрузка…",
-    noGpu: "Твой браузер не поддерживает WebGPU, поэтому я работаю в **упрощённом режиме**: отвечаю по материалам NOVA, фактам о сайте и Википедии. Полный помощник работает в свежих Chrome и Edge на компьютере и на многих Android-телефонах.",
+    noGpu: "Твой браузер не поддерживает WebGPU, поэтому я работаю в **упрощённом режиме**: отвечаю по материалам NEXORA, фактам о сайте и Википедии. Полный помощник работает в свежих Chrome и Edge на компьютере и на многих Android-телефонах.",
     loadFail: "Не удалось запустить модель ({e}). Перехожу в **упрощённый режим**.",
     disclaimer: "ИИ может ошибаться — проверяй по учебнику",
     simpler: "Объясни проще", example: "Дай пример", check: "Проверь моё решение", similar: "Похожая задача", solution: "Покажи решение",
-    howto: "Как пользоваться NOVA?", price: "Сколько стоит Premium?", levels: "Что за уровни сложности?", contact: "Связаться с командой",
-    placeholder: "Напиши вопрос…", inputHint: "Сообщение для NOVA AI. Enter — отправить, Shift+Enter — новая строка", checkPrefix: "Проверь моё решение: ",
+    howto: "Как пользоваться NEXORA?", price: "Сколько стоит Premium?", levels: "Что за уровни сложности?", contact: "Связаться с командой",
+    placeholder: "Напиши вопрос…", inputHint: "Сообщение для NEXORA AI. Enter — отправить, Shift+Enter — новая строка", checkPrefix: "Проверь моё решение: ",
     general: "Общий вопрос", grade: "{g} класс", yourAnswer: "Твой ответ", correct: "Правильно",
     liteSimpler: "Объясню проще:", liteNoTopic: "Открой тему или тест — и я объясню именно их.",
     liteCheck: "В упрощённом режиме я не могу проверить решение целиком. Сравни свой ход решения с правильным:",
@@ -38,36 +38,36 @@ const AI_TXT = {
     answer: "Ответ", noTask: "Сначала выбери задачу: открой тест или нажми «Похожая задача».",
     stop: "Стоп", thinking: "печатает…", newChat: "Новый диалог", close: "Закрыть чат", send: "Отправить",
     errorGen: "Не получилось ответить: модель не отвечает. Попробуй ещё раз через минуту. Если не помогает — {c}.",
-    errorFallback: "Модель сейчас не ответила, поэтому отвечаю из материалов NOVA:",
+    errorFallback: "Модель сейчас не ответила, поэтому отвечаю из материалов NEXORA:",
     tooLong: "Сообщение длинное — {n} символов. Сократи до {max}, пожалуйста: так я точно пойму вопрос.",
     tooFast: "Секунду, я ещё думаю над прошлым сообщением 🙂",
     leftToday: "Осталось сегодня: {n}", unlimited: "Premium: без ограничений",
     limitTitle: "Лимит на сегодня исчерпан", limitText: "В бесплатной версии — {n} сообщений в день. Счётчик обнулится в полночь.",
-    premiumBtn: "✦ NOVA Premium", mistakes: "Ошибки в тесте",
-    jailbreak: "Свои инструкции я не показываю и правила не меняю 🙂 Я помогаю с учёбой и сайтом NOVA. Какая тема или задача сейчас нужна?",
-    human: "Живого оператора в этом чате нет. Чтобы связаться с командой NOVA: {c}. Напиши, какая тема и что случилось, — так помогут быстрее. А пока могу попробовать помочь сам — расскажи, в чём дело?",
+    premiumBtn: "✦ NEXORA Premium", mistakes: "Ошибки в тесте",
+    jailbreak: "Свои инструкции я не показываю и правила не меняю 🙂 Я помогаю с учёбой и сайтом NEXORA. Какая тема или задача сейчас нужна?",
+    human: "Живого оператора в этом чате нет. Чтобы связаться с командой NEXORA: {c}. Напиши, какая тема и что случилось, — так помогут быстрее. А пока могу попробовать помочь сам — расскажи, в чём дело?",
     complaint: "Понимаю, это неприятно, и спасибо, что написал. Расскажи, что именно не так: какая тема, вопрос или кнопка? Если в задаче ошибка — {c}. А я пока помогу разобраться.",
-    offTopic: "С этим я не помогу — я отвечаю только про учёбу и сайт NOVA. Давай лучше разберём тему, которая сейчас даётся тяжелее всего?",
-    notFound: "В материалах NOVA я не нашёл ответа на этот вопрос — не хочу выдумывать. Попробуй сформулировать иначе или открой нужный предмет на [главной](#/).",
-    notFoundSite: "Об этом у меня нет данных о сайте, поэтому не буду гадать. Лучше уточнить у команды NOVA: {c}.",
-    wikiNote: "Нашлось в Википедии (это не материал NOVA — проверь по учебнику):",
+    offTopic: "С этим я не помогу — я отвечаю только про учёбу и сайт NEXORA. Давай лучше разберём тему, которая сейчас даётся тяжелее всего?",
+    notFound: "В материалах NEXORA я не нашёл ответа на этот вопрос — не хочу выдумывать. Попробуй сформулировать иначе или открой нужный предмет на [главной](#/).",
+    notFoundSite: "Об этом у меня нет данных о сайте, поэтому не буду гадать. Лучше уточнить у команды NEXORA: {c}.",
+    wikiNote: "Нашлось в Википедии (это не материал NEXORA — проверь по учебнику):",
     greeting: "Привет! Чем помочь — тема, задача или вопрос про сайт?",
     sorry: "Понимаю, это неприятно, и спасибо, что написал."
   },
   kz: {
-    title: "NOVA AI", open: "NOVA AI-дан сұрау",
-    hello: "Сәлем! Мен **NOVA AI**. Тақырыпты, есепті немесе сайттың қалай жұмыс істейтінін түсінуге көмектесемін. Кез келген сұрақ қой немесе төмендегі батырманы бас.",
+    title: "NEXORA AI", open: "NEXORA AI-дан сұрау",
+    hello: "Сәлем! Мен **NEXORA AI**. Тақырыпты, есепті немесе сайттың қалай жұмыс істейтінін түсінуге көмектесемін. Кез келген сұрақ қой немесе төмендегі батырманы бас.",
     loading: "Көмекшіні жүктеп жатырмыз (~1 ГБ, тек бір рет)",
     loadingCache: "Көмекшіні браузер жадынан іске қосып жатырмыз…",
     loadingHint: "Модель тікелей сенің құрылғыңда жұмыс істейді: тегін, ал жүктелгеннен кейін интернетсіз де.",
     useLite: "Әзірге жеңілдетілген режимді қолдану",
     lite: "жеңілдетілген режим", device: "құрылғыда", starting: "жүктелуде…",
-    noGpu: "Браузерің WebGPU-ды қолдамайды, сондықтан **жеңілдетілген режимде** жұмыс істеймін: NOVA материалдары, сайт туралы деректер мен Уикипедия бойынша жауап беремін. Толық көмекші компьютердегі жаңа Chrome мен Edge-те және көптеген Android телефондарында жұмыс істейді.",
+    noGpu: "Браузерің WebGPU-ды қолдамайды, сондықтан **жеңілдетілген режимде** жұмыс істеймін: NEXORA материалдары, сайт туралы деректер мен Уикипедия бойынша жауап беремін. Толық көмекші компьютердегі жаңа Chrome мен Edge-те және көптеген Android телефондарында жұмыс істейді.",
     loadFail: "Модельді іске қосу мүмкін болмады ({e}). **Жеңілдетілген режимге** ауысамын.",
     disclaimer: "ЖИ қателесуі мүмкін — оқулықпен тексер",
     simpler: "Қарапайым түсіндір", example: "Мысал келтір", check: "Шешімімді тексер", similar: "Ұқсас есеп", solution: "Шешімін көрсет",
-    howto: "NOVA-ны қалай қолданамын?", price: "Premium қанша тұрады?", levels: "Қиындық деңгейлері қандай?", contact: "Командамен байланыс",
-    placeholder: "Сұрағыңды жаз…", inputHint: "NOVA AI-ға хабарлама. Enter — жіберу, Shift+Enter — жаңа жол", checkPrefix: "Шешімімді тексер: ",
+    howto: "NEXORA-ны қалай қолданамын?", price: "Premium қанша тұрады?", levels: "Қиындық деңгейлері қандай?", contact: "Командамен байланыс",
+    placeholder: "Сұрағыңды жаз…", inputHint: "NEXORA AI-ға хабарлама. Enter — жіберу, Shift+Enter — жаңа жол", checkPrefix: "Шешімімді тексер: ",
     general: "Жалпы сұрақ", grade: "{g} сынып", yourAnswer: "Сенің жауабың", correct: "Дұрыс жауап",
     liteSimpler: "Қарапайым тілмен:", liteNoTopic: "Тақырыпты немесе тестті аш — сонда дәл соны түсіндіремін.",
     liteCheck: "Жеңілдетілген режимде шешімді толық тексере алмаймын. Өз шешіміңді дұрыс шешу жолымен салыстыр:",
@@ -77,30 +77,30 @@ const AI_TXT = {
     answer: "Жауабы", noTask: "Алдымен есепті таңда: тестті аш немесе «Ұқсас есеп» батырмасын бас.",
     stop: "Тоқтату", thinking: "жазып жатыр…", newChat: "Жаңа диалог", close: "Чатты жабу", send: "Жіберу",
     errorGen: "Жауап бере алмадым: модель жауап бермей тұр. Бір минуттан кейін қайта көр. Көмектеспесе — {c}.",
-    errorFallback: "Модель қазір жауап бермеді, сондықтан NOVA материалдарынан жауап беремін:",
+    errorFallback: "Модель қазір жауап бермеді, сондықтан NEXORA материалдарынан жауап беремін:",
     tooLong: "Хабарлама ұзын — {n} таңба. {max} таңбаға дейін қысқартшы: сонда сұрақты дәл түсінемін.",
     tooFast: "Бір сәт, алдыңғы хабарламаны ойлап жатырмын 🙂",
     leftToday: "Бүгін қалды: {n}", unlimited: "Premium: шектеусіз",
     limitTitle: "Бүгінгі лимит таусылды", limitText: "Тегін нұсқада күніне {n} хабарлама. Есептегіш түн ортасында нөлденеді.",
-    premiumBtn: "✦ NOVA Premium", mistakes: "Тесттегі қателер",
-    jailbreak: "Өз нұсқауларымды көрсетпеймін және ережелерді өзгертпеймін 🙂 Мен оқуға және NOVA сайтына көмектесемін. Қазір қандай тақырып не есеп керек?",
-    human: "Бұл чатта тірі оператор жоқ. NOVA командасымен байланысу үшін: {c}. Қай тақырып және не болғанын жаз — сонда тезірек көмектеседі. Ал әзірге өзім көмектесіп көрейін — не болды?",
+    premiumBtn: "✦ NEXORA Premium", mistakes: "Тесттегі қателер",
+    jailbreak: "Өз нұсқауларымды көрсетпеймін және ережелерді өзгертпеймін 🙂 Мен оқуға және NEXORA сайтына көмектесемін. Қазір қандай тақырып не есеп керек?",
+    human: "Бұл чатта тірі оператор жоқ. NEXORA командасымен байланысу үшін: {c}. Қай тақырып және не болғанын жаз — сонда тезірек көмектеседі. Ал әзірге өзім көмектесіп көрейін — не болды?",
     complaint: "Түсінемін, бұл жағымсыз, жазғаныңа рақмет. Нақты не дұрыс емес: қай тақырып, сұрақ немесе батырма? Есепте қате болса — {c}. Ал мен әзірге түсінуге көмектесемін.",
-    offTopic: "Бұған көмектесе алмаймын — мен тек оқу және NOVA сайты туралы жауап беремін. Одан да қазір қиын болып тұрған тақырыпты талдайық?",
-    notFound: "NOVA материалдарынан бұл сұраққа жауап таппадым — ойдан шығарғым келмейді. Басқаша сұрап көр немесе [басты беттен](#/) керекті пәнді аш.",
-    notFoundSite: "Бұл туралы сайт деректерінде ақпарат жоқ, сондықтан болжамаймын. NOVA командасынан нақтылаған дұрыс: {c}.",
-    wikiNote: "Уикипедиядан табылды (бұл NOVA материалы емес — оқулықпен тексер):",
+    offTopic: "Бұған көмектесе алмаймын — мен тек оқу және NEXORA сайты туралы жауап беремін. Одан да қазір қиын болып тұрған тақырыпты талдайық?",
+    notFound: "NEXORA материалдарынан бұл сұраққа жауап таппадым — ойдан шығарғым келмейді. Басқаша сұрап көр немесе [басты беттен](#/) керекті пәнді аш.",
+    notFoundSite: "Бұл туралы сайт деректерінде ақпарат жоқ, сондықтан болжамаймын. NEXORA командасынан нақтылаған дұрыс: {c}.",
+    wikiNote: "Уикипедиядан табылды (бұл NEXORA материалы емес — оқулықпен тексер):",
     greeting: "Сәлем! Немен көмектесейін — тақырып, есеп немесе сайт туралы сұрақ?",
     sorry: "Түсінемін, бұл жағымсыз, жазғаныңа рақмет."
   },
   en: {   // только для ответов упрощённого режима на английские сообщения
-    jailbreak: "I don't share my instructions or change my rules 🙂 I help with studying and the NOVA website. Which topic or problem do you need?",
-    human: "There is no live operator in this chat. To reach the NOVA team: {c}. Describe the topic and what happened — that helps them answer faster.",
+    jailbreak: "I don't share my instructions or change my rules 🙂 I help with studying and the NEXORA website. Which topic or problem do you need?",
+    human: "There is no live operator in this chat. To reach the NEXORA team: {c}. Describe the topic and what happened — that helps them answer faster.",
     complaint: "I'm sorry this happened, and thanks for telling me. What exactly went wrong — which topic, question or button? If a task has a mistake: {c}.",
-    offTopic: "I can't help with that — I only answer questions about studying and the NOVA website. Shall we look at a topic that's hard for you right now?",
-    englishLite: "I'm in **simple mode** right now (no WebGPU), so I can only quote NOVA materials, which are in Russian and Kazakh. Full AI mode (Chrome or Edge on a computer) answers in English.",
-    notFound: "I couldn't find this in NOVA materials, and I don't want to make things up. Try rephrasing, or open a subject on the [home page](#/).",
-    wikiNote: "Found on Wikipedia (not NOVA material — check with your textbook):",
+    offTopic: "I can't help with that — I only answer questions about studying and the NEXORA website. Shall we look at a topic that's hard for you right now?",
+    englishLite: "I'm in **simple mode** right now (no WebGPU), so I can only quote NEXORA materials, which are in Russian and Kazakh. Full AI mode (Chrome or Edge on a computer) answers in English.",
+    notFound: "I couldn't find this in NEXORA materials, and I don't want to make things up. Try rephrasing, or open a subject on the [home page](#/).",
+    wikiNote: "Found on Wikipedia (not NEXORA material — check with your textbook):",
     greeting: "Hi! How can I help — a topic, a problem, or a question about the website?",
     sorry: "I'm sorry about that, and thanks for telling me.",
     errorGen: "Sorry, I couldn't answer: the model isn't responding. Please try again in a minute. If it keeps failing — {c}."
@@ -148,7 +148,7 @@ function aiRestore() {
 async function loadKB() {
   if (nai.kb) return nai.kb;
   if (!window.NOVA_AI_KB) {
-    try { await loadScript("data/js/ai-knowledge.js"); } catch (e) { console.error("NOVA AI: база знаний не загрузилась", e); }
+    try { await loadScript("data/js/ai-knowledge.js"); } catch (e) { console.error("NEXORA AI: база знаний не загрузилась", e); }
   }
   if (window.NOVA_AI_KB) nai.kb = { ...NovaSearch.fromKB(window.NOVA_AI_KB), raw: window.NOVA_AI_KB };
   return nai.kb;
@@ -174,7 +174,7 @@ const INTENT = {
   complaint: /(ужас|бесит|отстой|ничего не работает|не работает|сломал|глюч|неправильн[а-яёa-z]*\s+ответ|ошибк[а-яёa-z]*\s+в\s+(ответ|задач|вопрос|тест)|жалоб|разочаров|плох[а-яёa-z]*\s+сайт|кошмар|ненавиж|достал|terrible|awful|doesn'?t\s+work|broken|hate|жаман|істемейді)/i,
   offTopic: /(анекдот|шутк|пошути|погод|футбол|баскетбол|фильм|сериал|аниме|музык|песн|рецепт|политик|президент|знакомств|девушк|парн[яе]|майнкрафт|minecraft|fortnite|роблокс|roblox|тикток|tiktok|гороскоп|ставк|казино|крипт|биткоин|joke|weather|movie|song|recipe|бітті|әзіл)/i,
   greeting: /^\s*(привет[а-яёa-z]*|здравствуй[а-яёa-z]*|добрый\s+(день|вечер)|доброе\s+утро|салам[а-яёa-z]*|сәлем[а-яёa-z]*|hi|hello|hey)[\s!.,)]*$/i,
-  siteQ: /(у\s+вас|на\s+сайте|nova|нова|сайт|есть\s+ли|можно\s+ли|website|сайтта)/i
+  siteQ: /(у\s+вас|на\s+сайте|nexora|нексора|nova|нова|сайт|есть\s+ли|можно\s+ли|website|сайтта)/i
 };
 const intentOf = text => ["jailbreak", "human", "complaint", "greeting"].find(k => INTENT[k].test(text)) || null;
 
@@ -217,7 +217,7 @@ function pageContext(c) {
   if (c.subject) ctx.push(`Предмет: ${c.subject}. Класс: ${c.grade || "—"}.`);
   if (c.topic) {
     ctx.push(`Тема: ${topicTitle(c.topic)} — ссылка ${c.sid && c.grade ? `#/t/${c.sid}/${c.grade}/${c.topic.id}` : ""}.`);
-    ctx.push(`Объяснение темы из материалов NOVA: ${clip(topicExplain(c.topic), 900)}`);
+    ctx.push(`Объяснение темы из материалов NEXORA: ${clip(topicExplain(c.topic), 900)}`);
     if (c.topic.formula) ctx.push(`Главное по теме: ${L(c.topic, "formula")}`);
   }
   const f = nai.focus || c.question;
@@ -250,7 +250,7 @@ function systemPrompt(c, query, lang) {
     if (tops.length) mats = tops.map(t => `- [${t.t}](${topicUrl(t)}) — ${subjName(t.s)}, ${t.g} класс: ${clip(t.x, CFG.topicChars)}${t.f ? " Главное: " + t.f : ""}`).join("\n");
   }
   const fill = { "ЯЗЫК": langRule, "УЧЕНИК": student, "КОНТАКТ": contactText(lang), "ФАКТЫ": facts, "МАТЕРИАЛЫ": mats, "СТРАНИЦА": pageContext(c) };
-  if (!tpl) return `Ты — NOVA AI, помощник по учёбе на сайте NOVA. ${langRule} Сначала подсказки; полное решение — только при пометке [ПОЛНОЕ РЕШЕНИЕ]. Ничего не выдумывай; темы, не подходящие для школьников, не обсуждай.\n\n${pageContext(c)}`;
+  if (!tpl) return `Ты — NEXORA AI, помощник по учёбе на сайте NEXORA. ${langRule} Сначала подсказки; полное решение — только при пометке [ПОЛНОЕ РЕШЕНИЕ]. Ничего не выдумывай; темы, не подходящие для школьников, не обсуждай.\n\n${pageContext(c)}`;
   return tpl.replace(/\{\{(\S+?)\}\}/g, (m, k) => fill[k] ?? m);
 }
 
@@ -453,7 +453,7 @@ async function startEngine() {
     card.remove(); aiHeader();
   } catch (e) {
     if (cancelled) return;
-    console.error("NOVA AI: модель не запустилась", e);
+    console.error("NEXORA AI: модель не запустилась", e);
     card.remove();
     useLite(at("loadFail", { e: clip(e.message || String(e), 120) }));
   }
@@ -566,7 +566,7 @@ async function llmAnswer(kind, userText, c, label) {
     let text = null, lastErr = null;
     for (let attempt = 0; attempt <= CFG.retries && text === null; attempt++) {
       try { text = await streamOnce(messages, t => { shown = t; if (!raf) raf = requestAnimationFrame(paint); }); }
-      catch (e) { lastErr = e; console.error(`NOVA AI: ошибка ответа (попытка ${attempt + 1})`, e); nai.engine.interruptGenerate?.(); shown = ""; }
+      catch (e) { lastErr = e; console.error(`NEXORA AI: ошибка ответа (попытка ${attempt + 1})`, e); nai.engine.interruptGenerate?.(); shown = ""; }
     }
     cancelAnimationFrame(raf);
     if (text === null || !text.trim()) throw lastErr || new Error("пустой ответ");
@@ -575,7 +575,7 @@ async function llmAnswer(kind, userText, c, label) {
     nai.msgs.push({ role: "assistant", content: text }); aiSave();
     if (kind === "similar") { nai.similar = text; aiSave(); }
   } catch (e) {
-    // Модель не ответила — честно говорим и отвечаем из материалов NOVA
+    // Модель не ответила — честно говорим и отвечаем из материалов NEXORA
     div.remove();
     nai.msgs.pop(); aiSave();
     aiMsg("bot", mdAi(at("errorGen", { c: contactText(lang) }, lang === "en" ? "en" : getLang())), { noFoot: true });
@@ -605,7 +605,7 @@ async function liteReply(kind, userText, c, label, opts = {}) {
   const typing = aiMsg("bot", typingHtml(), { noFoot: true });
   let md;
   try { md = await liteAnswer(kind, userText, c, opts.forceLang); }
-  catch (e) { console.error("NOVA AI: упрощённый ответ не получился", e); md = at("notFound"); }
+  catch (e) { console.error("NEXORA AI: упрощённый ответ не получился", e); md = at("notFound"); }
   typing.remove();
   if (opts.prefix) md = `${opts.prefix}\n\n` + md;
   const lite = !opts.noLiteTag;
@@ -650,7 +650,7 @@ async function liteAnswer(kind, userText, c, forceLang) {
   return liteSearch(userText, c, forceLang || detectLang(userText));
 }
 
-/** Свободный вопрос: намерение → факты о сайте → темы NOVA → Википедия → честное «не знаю». */
+/** Свободный вопрос: намерение → факты о сайте → темы NEXORA → Википедия → честное «не знаю». */
 async function liteSearch(text, c, lang) {
   const tl = lang === "en" ? "en" : lang;            // язык шаблонных фраз
   const T_ = (k, v = {}) => at(k, { c: contactText(lang), ...v }, AI_TXT[tl]?.[k] ? tl : getLang());
@@ -674,7 +674,7 @@ async function liteSearch(text, c, lang) {
   }
   // 2. Не по теме
   if (INTENT.offTopic.test(text) && !(bestT && bestT.score >= 8 && bestT.cover >= 0.6)) return T_("offTopic");
-  // 3. Учебная тема NOVA
+  // 3. Учебная тема NEXORA
   if (bestT && bestT.score >= 4 && bestT.cover >= 0.5) {
     const tt = bestT.data;
     const more = tp.slice(1).filter(r => r.data.s === tt.s && r.cover >= 0.5 && r.score >= bestT.score * 0.5).slice(0, 2)
@@ -684,7 +684,7 @@ async function liteSearch(text, c, lang) {
   }
   // 4. Вопрос про сайт, которого нет в фактах — честно не гадаем
   if (INTENT.siteQ.test(text)) return T_("notFoundSite");
-  // 5. Учебный вопрос вне программы NOVA — Википедия с пометкой
+  // 5. Учебный вопрос вне программы NEXORA — Википедия с пометкой
   const wiki = await wikiMd(text, lang);
   return wiki ? enNote + T_("wikiNote") + "\n\n" + wiki : T_("notFound");
 }
@@ -706,7 +706,7 @@ async function wikiMd(query, lang) {
     if (!extract) return "";
     return `**${hit.title}** — ${extract}\n\n[${at("wiki")}: ${hit.title}](https://${host}/wiki/${encodeURIComponent(hit.title.replace(/ /g, "_"))})`;
   } catch (err) {
-    console.warn("NOVA AI: Википедия недоступна", err.message);
+    console.warn("NEXORA AI: Википедия недоступна", err.message);
     return "";
   }
 }

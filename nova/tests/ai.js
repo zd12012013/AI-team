@@ -1,5 +1,5 @@
-/* Проверка NOVA AI: node tests/ai.js
-   1) без WebGPU — упрощённый режим (ответы из тем NOVA и Википедии);
+/* Проверка NEXORA AI: node tests/ai.js
+   1) без WebGPU — упрощённый режим (ответы из тем NEXORA и Википедии);
    2) с подменной моделью (тот же API, что у WebLLM) — загрузка с прогресс-баром,
       потоковый ответ, контекст темы/вопроса в системном промпте, подсветка C++;
    3) WEBLLM_LOCAL=путь/к/web-llm/lib/index.js — настоящая библиотека WebLLM вместо CDN
@@ -45,7 +45,7 @@ const MOCK = () => {
     await page.addInitScript(FAST);
     await page.addInitScript(() => { try { Object.defineProperty(navigator, "gpu", { get: () => undefined }); } catch (e) {} });
     await page.goto(BASE + "#/t/informatics/8/i8-cpp-loops"); await page.waitForSelector(".explain-card");
-    ok(await page.isVisible("#aiFab"), "Кнопка NOVA AI видна на странице темы");
+    ok(await page.isVisible("#aiFab"), "Кнопка NEXORA AI видна на странице темы");
     await page.click("#aiFab"); await page.waitForSelector("#aiPanel.open");
     await page.waitForFunction(() => document.querySelector("#aiMode").textContent.includes("упрощ"));
     ok((await page.textContent("#aiBody")).includes("WebGPU"), "Сообщение о том, что WebGPU нет");
@@ -61,7 +61,7 @@ const MOCK = () => {
     ok((await page.textContent("#aiBody")).includes("Решение"), "«Похожая задача» → «Покажи решение»");
     await page.fill("#aiInput", "что такое цикл while"); await page.press("#aiInput", "Enter");
     await page.waitForFunction(() => document.querySelectorAll(".msg.bot .ai-disc").length >= 5, null, { timeout: 15000 });
-    ok((await page.textContent("#aiBody")).includes("C++: циклы") && await page.$(".msg.bot a.ai-link"), "Свободный вопрос: ответ из темы NOVA со ссылкой на страницу");
+    ok((await page.textContent("#aiBody")).includes("C++: циклы") && await page.$(".msg.bot a.ai-link"), "Свободный вопрос: ответ из темы NEXORA со ссылкой на страницу");
     ok(errs.length === 0, "Нет ошибок JS" + (errs.length ? ": " + errs.join("; ") : ""));
     if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + "/ai-lite.png" });
     await page.close();
@@ -84,7 +84,7 @@ const MOCK = () => {
     await page.click("[data-quick=simpler]");
     await page.waitForFunction(() => document.querySelector(".msg.bot:last-child .ai-disc"));
     const sys = await page.evaluate(() => window.__aiCalls[0][0].content);
-    ok(sys.includes("Объяснение темы из материалов NOVA") && sys.includes("Цикл повторяет"), "В промпт добавлено объяснение темы из data/*.json");
+    ok(sys.includes("Объяснение темы из материалов NEXORA") && sys.includes("Цикл повторяет"), "В промпт добавлено объяснение темы из data/*.json");
     ok(sys.includes("Текущий вопрос:") && sys.includes("Класс: 8"), "В промпте предмет, класс и текущий вопрос");
     ok(sys.includes("[ПОЛНОЕ РЕШЕНИЕ]") && sys.includes("не подходящие для школьников"), "Системный промпт: подсказки сначала, безопасные темы");
     ok(await page.$(".msg.bot:last-child pre.code .k"), "Потоковый ответ с подсветкой C++");
@@ -112,7 +112,7 @@ const MOCK = () => {
   }
 
   // ---------- 4. Лимит и Premium ----------
-  console.log("4) Лимит 20 сообщений в день и NOVA Premium (демо)");
+  console.log("4) Лимит 20 сообщений в день и NEXORA Premium (демо)");
   {
     const page = await browser.newPage();
     const errs = []; page.on("pageerror", e => errs.push(e.message));
