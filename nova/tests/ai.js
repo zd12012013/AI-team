@@ -13,6 +13,7 @@ const BASE = "file://" + path.resolve(__dirname, "..", "index.html");
 let fails = 0;
 const ok = (c, m) => { console.log((c ? "  ✓ " : "  ✗ ") + m); if (!c) fails++; };
 
+const FAST = () => { window.NOVA_AI_CONFIG_OVERRIDE = { minIntervalMs: 0 }; };
 const MOCK = () => {
   window.__aiCalls = [];
   window.NOVA_AI_ENGINE = async (model, { initProgressCallback }) => {
@@ -41,6 +42,7 @@ const MOCK = () => {
   {
     const page = await browser.newPage();
     const errs = []; page.on("pageerror", e => errs.push(e.message));
+    await page.addInitScript(FAST);
     await page.addInitScript(() => { try { Object.defineProperty(navigator, "gpu", { get: () => undefined }); } catch (e) {} });
     await page.goto(BASE + "#/t/informatics/8/i8-cpp-loops"); await page.waitForSelector(".explain-card");
     ok(await page.isVisible("#aiFab"), "Кнопка NOVA AI видна на странице темы");
@@ -59,7 +61,7 @@ const MOCK = () => {
     ok((await page.textContent("#aiBody")).includes("Решение"), "«Похожая задача» → «Покажи решение»");
     await page.fill("#aiInput", "что такое цикл while"); await page.press("#aiInput", "Enter");
     await page.waitForFunction(() => document.querySelectorAll(".msg.bot .ai-disc").length >= 5, null, { timeout: 15000 });
-    ok((await page.textContent("#aiBody")).includes("Википедия"), "Свободный вопрос: тема NOVA + Википедия (или ссылка на поиск)");
+    ok((await page.textContent("#aiBody")).includes("C++: циклы") && await page.$(".msg.bot a.ai-link"), "Свободный вопрос: ответ из темы NOVA со ссылкой на страницу");
     ok(errs.length === 0, "Нет ошибок JS" + (errs.length ? ": " + errs.join("; ") : ""));
     if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + "/ai-lite.png" });
     await page.close();
@@ -70,6 +72,7 @@ const MOCK = () => {
   {
     const page = await browser.newPage();
     const errs = []; page.on("pageerror", e => errs.push(e.message));
+    await page.addInitScript(FAST);
     await page.addInitScript(MOCK);
     await page.goto(BASE + "#/q/informatics/8/i8-cpp-loops/easy"); await page.waitForSelector(".question");
     await page.click(".option"); // ответим на первый вопрос
@@ -113,6 +116,7 @@ const MOCK = () => {
   {
     const page = await browser.newPage();
     const errs = []; page.on("pageerror", e => errs.push(e.message));
+    await page.addInitScript(FAST);
     await page.addInitScript(() => { window.NOVA_AI_FORCE_LITE = true; });
     await page.goto(BASE + "#/t/physics/7/p7-density"); await page.waitForSelector(".explain-card");
     const day = await page.evaluate(() => todayKey());
