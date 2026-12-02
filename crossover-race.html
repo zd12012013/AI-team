@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Overtake</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1a1e24; --muted: #5d6672;
+    --border: #e2e5ea; --grid: #eceef1; --axis: #a3abb5;
+    --blue: #2563eb; --orange: #e8710a; --mark: #7c3aed;
+    --btn: #1a1e24; --btn-text: #ffffff;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1116; --panel: #161a21; --text: #e6e9ee; --muted: #98a1ad;
+      --border: #272d36; --grid: #20252d; --axis: #4b5360;
+      --blue: #60a5fa; --orange: #fb923c; --mark: #c4b5fd;
+      --btn: #e6e9ee; --btn-text: #0e1116;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1116; --panel: #161a21; --text: #e6e9ee; --muted: #98a1ad;
+    --border: #272d36; --grid: #20252d; --axis: #4b5360;
+    --blue: #60a5fa; --orange: #fb923c; --mark: #c4b5fd;
+    --btn: #e6e9ee; --btn-text: #0e1116;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 32px; }
+  #stage { background: var(--bg); padding: 4px 0; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .value { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .blue { color: var(--blue); } .orange { color: var(--orange); }
+  .meter { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+  .meter-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .lead { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 12px; border-radius: 6px; background: var(--grid); margin-top: 8px; overflow: hidden; }
+  .bar .fill { position: absolute; top: 0; bottom: 0; }
+  .bar .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--axis); }
+  .chart { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  canvas { display: block; width: 100%; height: 420px; }
+  .controls { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; background: var(--btn); color: var(--btn-text);
+           border: 0; border-radius: 8px; padding: 8px 18px; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  button:hover { opacity: 0.88; }
+  .hint { color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) {
+    .value { font-size: 16px; }
+    canvas { height: 320px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="stage">
+    <h1>The overtake: 1.1<sup>x</sup> catches x<sup>5</sup></h1>
+    <p class="sub">Zoomed in on x = 280 → 320, where the exponential finally passes the power.</p>
+
+    <div class="readouts">
+      <div class="card"><div class="label">x</div><div class="value" id="rx">280.0</div></div>
+      <div class="card"><div class="label">1.1<sup>x</sup></div><div class="value blue" id="rf">–</div></div>
+      <div class="card"><div class="label">x<sup>5</sup></div><div class="value orange" id="rg">–</div></div>
+    </div>
+
+    <div class="meter">
+      <div class="meter-row">
+        <span class="label">Who's ahead</span>
+        <span class="lead" id="lead">–</span>
+      </div>
+      <div class="bar"><div class="fill" id="fill"></div><div class="mid"></div></div>
+    </div>
+
+    <div class="chart"><canvas id="c" aria-label="Animation of 1.1^x overtaking x^5"></canvas></div>
+  </div>
+
+  <div class="controls">
+    <button id="replay">Replay</button>
+    <button id="pause" class="ghost">Pause</button>
+    <span class="hint">Slows down as the curves meet · loops automatically</span>
+  </div>
+</main>
+
+<script>
+(() => {
+  const X0 = 280, X1 = 320;
+  const RUN = 10000, HOLD = 2500, TOTAL = RUN + HOLD; // ms
+  const LN11 = Math.log(1.1);
+  const f = x => Math.pow(1.1, x);
+  const g = x => Math.pow(x, 5);
+
+  // Exact crossover by bisection
+  const XC = (() => { let a = X0, b = X1;
+    for (let i = 0; i < 100; i++) { const m = (a + b) / 2;
+      (m * LN11 - 5 * Math.log(m) > 0) ? b = m : a = m; }
+    return (a + b) / 2; })();
+
+  // Time → x mapping that slows down near the crossover ("slow motion").
+  const N = 2000, cum = new Float64Array(N + 1);
+  for (let i = 1; i <= N; i++) {
+    const x = X0 + (X1 - X0) * (i - 0.5) / N;
+    const speed = 1 - 0.7 * Math.exp(-Math.pow((x - XC) / 3.5, 2));
+    cum[i] = cum[i - 1] + 1 / speed;
+  }
+  function xAt(p) { // p in [0,1]
+    const target = p * cum[N];
+    let lo = 0, hi = N;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; cum[m] < target ? lo = m : hi = m; }
+    const frac = (target - cum[lo]) / ((cum[hi] - cum[lo]) || 1);
+    return X0 + (X1 - X0) * (lo + frac) / N;
+  }
+
+  // Formatting
+  const SUP = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻" };
+  const sup = n => String(n).split("").map(c => SUP[c] || c).join("");
+  function fmt(v) {
+    let e = Math.floor(Math.log10(Math.abs(v)));
+    let m = v / Math.pow(10, e);
+    if (m >= 9.995) { m /= 10; e++; }
+    return m.toFixed(2) + "×10" + sup(e);
+  }
+  function fmtTick(v) {
+    if (v === 0) return "0";
+    let e = Math.floor(Math.log10(v) + 1e-9);
+    let m = Number((v / Math.pow(10, e)).toPrecision(3));
+    if (m >= 10) { m /= 10; e++; }
+    return (m === 1 ? "" : m + "×") + "10" + sup(e);
+  }
+  function niceStep(raw) {
+    const p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  }
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const $ = id => document.getElementById(id);
+
+  function colors() {
+    const s = getComputedStyle(document.documentElement);
+    const v = n => s.getPropertyValue(n).trim();
+    return { text: v("--text"), muted: v("--muted"), grid: v("--grid"), axis: v("--axis"),
+             blue: v("--blue"), orange: v("--orange"), mark: v("--mark"), panel: v("--panel") };
+  }
+
+  const FONT = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+
+  // Draw the scene for time t (ms) — deterministic, so it can also be recorded as video.
+  function render(t) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
+    if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const C = colors();
+    const narrow = w < 520;
+
+    const p = Math.min(1, t / RUN);
+    const x = xAt(p);
+    const since = (x >= XC) ? t - tCross() : -1; // ms since overtake
+
+    const pad = { l: narrow ? 64 : 80, r: narrow ? 56 : 90, t: 18, b: 38 };
+    const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+    // y-axis follows the leader smoothly
+    const yMax = Math.max(f(x), g(x)) * 1.18;
+    const sx = v => pad.l + ((v - X0) / (X1 - X0)) * pw;
+    const sy = v => pad.t + ph - (v / yMax) * ph;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    ctx.font = (narrow ? 11 : 12) + "px " + FONT;
+
+    // grid
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    const ys = niceStep(yMax / 5);
+    for (let k = 0; k <= yMax; k += ys) {
+      const y = Math.round(sy(k)) + 0.5;
+      ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+      ctx.fillStyle = C.muted; ctx.fillText(fmtTick(k), pad.l - 8, y);
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let k = X0; k <= X1; k += (narrow ? 10 : 5)) {
+      const xx = Math.round(sx(k)) + 0.5;
+      ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, pad.t + ph); ctx.stroke();
+      ctx.fillStyle = C.muted; ctx.fillText(String(k), xx, pad.t + ph + 8);
+    }
+    ctx.strokeStyle = C.axis;
+    ctx.beginPath(); ctx.moveTo(pad.l + 0.5, pad.t); ctx.lineTo(pad.l + 0.5, pad.t + ph + 0.5); ctx.lineTo(pad.l + pw, pad.t + ph + 0.5); ctx.stroke();
+    ctx.fillStyle = C.muted; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.fillText("x", pad.l + pw, pad.t + ph - 4);
+
+    // crossover marker (appears when reached)
+    if (since >= 0) {
+      const a = Math.min(1, since / 400);
+      const cx = sx(XC), cy = sy(f(XC));
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = C.mark; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke(); ctx.setLineDash([]);
+      // pulse ring
+      const pr = 6 + 22 * ((since % 1400) / 1400);
+      ctx.globalAlpha = a * (1 - (since % 1400) / 1400) * 0.6;
+      ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = C.mark; ctx.strokeStyle = C.panel; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.font = "600 " + (narrow ? 11 : 13) + "px " + FONT;
+      ctx.textAlign = "right"; ctx.textBaseline = "top"; ctx.fillStyle = C.mark;
+      ctx.fillText("Crossover x ≈ " + XC.toFixed(1), cx - 10, pad.t + 8);
+      ctx.font = (narrow ? 11 : 12) + "px " + FONT; ctx.fillStyle = C.muted;
+      ctx.fillText("both ≈ " + fmt(f(XC)), cx - 10, pad.t + (narrow ? 24 : 27));
+      ctx.globalAlpha = 1;
+    }
+
+    // curves drawn up to current x
+    ctx.save();
+    ctx.beginPath(); ctx.rect(pad.l, pad.t - 4, pw + 4, ph + 4); ctx.clip();
+    const plot = (fn, color, dash) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.setLineDash(dash); ctx.beginPath();
+      const n = Math.max(2, Math.ceil(sx(x) - pad.l));
+      for (let i = 0; i <= n; i++) {
+        const xv = X0 + (x - X0) * i / n;
+        const px = sx(xv), py = sy(fn(xv));
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    plot(g, C.orange, [10, 7]);
+    plot(f, C.blue, []);
+    ctx.restore();
+
+    // runner dots + tags at the heads
+    const heads = [
+      { y: sy(g(x)), c: C.orange, t: "x⁵" },
+      { y: sy(f(x)), c: C.blue, t: "1.1ˣ" },
+    ];
+    // keep tags from overlapping
+    const tagY = heads.map(hd => hd.y);
+    if (Math.abs(tagY[0] - tagY[1]) < 18) {
+      const mid = (tagY[0] + tagY[1]) / 2, up = heads[0].y < heads[1].y ? 0 : 1;
+      tagY[up] = mid - 9; tagY[1 - up] = mid + 9;
+    }
+    heads.forEach((hd, i) => {
+      const hx = sx(x);
+      ctx.fillStyle = hd.c; ctx.strokeStyle = C.panel; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(hx, hd.y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.font = "700 " + (narrow ? 12 : 14) + "px " + FONT;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(hd.t, hx + 12, tagY[i]);
+    });
+
+    // banner after the overtake
+    if (since >= 0) {
+      const k = Math.min(1, since / 500);
+      const ease = 1 - Math.pow(1 - k, 3);
+      const scale = 0.85 + 0.15 * ease;
+      const msg = "1.1ˣ takes the lead!";
+      ctx.save();
+      ctx.globalAlpha = ease;
+      ctx.translate(pad.l + pw * 0.3, pad.t + ph * 0.32);
+      ctx.scale(scale, scale);
+      ctx.font = "800 " + (narrow ? 18 : 26) + "px " + FONT;
+      const tw = ctx.measureText(msg).width;
+      const bw = tw + 32, bh = narrow ? 36 : 48;
+      ctx.fillStyle = C.blue;
+      roundRect(-bw / 2, -bh / 2, bw, bh, 12); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(msg, 0, 1);
+      ctx.restore();
+    }
+
+    // readouts
+    const fx = f(x), gx = g(x);
+    const dlog = Math.log10(fx) - Math.log10(gx); // >0 means 1.1^x ahead
+    $("rx").textContent = x.toFixed(1);
+    $("rf").textContent = fmt(fx);
+    $("rg").textContent = fmt(gx);
+    const ratio = Math.pow(10, Math.abs(dlog));
+    const lead = $("lead");
+    if (Math.abs(dlog) < 0.004) { lead.textContent = "Dead heat!"; lead.className = "lead"; }
+    else if (dlog > 0) { lead.innerHTML = "1.1<sup>x</sup> by ×" + ratio.toFixed(2); lead.className = "lead blue"; }
+    else { lead.innerHTML = "x<sup>5</sup> by ×" + ratio.toFixed(2); lead.className = "lead orange"; }
+    const MAXD = Math.log10(6);
+    const frac = Math.max(-1, Math.min(1, dlog / MAXD)) * 50;
+    const fill = $("fill");
+    fill.style.background = dlog >= 0 ? C.blue : C.orange;
+    fill.style.left = (dlog >= 0 ? 50 : 50 + frac) + "%";
+    fill.style.width = Math.abs(frac) + "%";
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // time (ms) at which x reaches XC
+  let _tc = null;
+  function tCross() {
+    if (_tc !== null) return _tc;
+    let a = 0, b = 1;
+    for (let i = 0; i < 60; i++) { const m = (a + b) / 2; xAt(m) < XC ? a = m : b = m; }
+    return (_tc = b * RUN);
+  }
+
+  // playback
+  let start = performance.now(), paused = false, pausedAt = 0;
+  function loop(now) {
+    if (!paused) render((now - start) % TOTAL);
+    requestAnimationFrame(loop);
+  }
+  $("replay").onclick = () => { start = performance.now(); if (paused) { paused = false; $("pause").textContent = "Pause"; } };
+  $("pause").onclick = () => {
+    if (paused) { start += performance.now() - pausedAt; paused = false; $("pause").textContent = "Pause"; }
+    else { pausedAt = performance.now(); paused = true; $("pause").textContent = "Play"; }
+  };
+
+  // hook for recording: ?record stops the live loop
+  window.__render = render;
+  window.__TOTAL = TOTAL;
+  if (!location.search.includes("record")) requestAnimationFrame(loop);
+  else render(0);
+})();
+</script>
+</body>
+</html>
